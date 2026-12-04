@@ -130,7 +130,7 @@ A tinted-neutral palette anchored by a single accent.
 - **Reading Subtle** (`#767676` light / `#737b85` dark): Placeholder text, disabled states.
 - **Bold/Strong** (`#1a1a1a` light / `#f5f8fc` dark): Bold/strong emphasis. The dark value matches the heading near-white: cool rather than pure white, which avoids halation on the darker surface while still reading as the brightest text.
 - **Manuscript Cream** (`#fdfcfa` light): Page background in light mode. A warm off-white tinted toward the brand hue. Pure white feels clinical; this feels like paper.
-- **Press Charcoal** (`#151b23` dark): Page background in dark mode. A cool blue-charcoal in the GitHub-dark family (hue ~256°, chroma committed, not washed out). Body weight lifts to 325 (from 300) in dark mode to compensate for the lower-contrast surface.
+- **Press Charcoal** (`#151b23` dark): Page background in dark mode. A cool blue-charcoal in the GitHub-dark family (hue ~256°, chroma committed, not washed out).
 - **Card Surface** (`#f5f5f5` light / `#1d232c` dark): The only secondary surface in the system. Used sparingly. The dark value sits one lightness step above the page background in the same blue-charcoal hue.
 - **Hairline Border** (`#d5d5d5` light / `#32363a` dark): The single border color. A half-opacity variant (`--border-subtle`) is the default for dividers.
 - **Highlight Mark** (`#fef3cd` light / `#232932` dark): The `<mark>` background. Soft yellow in light, cool charcoal in dark.
@@ -160,7 +160,7 @@ The base size is fluid: `clamp(1rem, 0.965rem + 0.15vw, 1.09rem)` (16px → 17.5
 - **Display** (Satoshi, 600, 56px / 40px mobile, line-height 1.15, tracking -0.03em): Hero use only.
 - **Headline** (Satoshi, 600, 32px, line-height 1.3, tracking -0.025em): Default H1.
 - **Title** (Satoshi, 600, 24px, line-height 1.3, tracking -0.02em): H2 / section headings.
-- **Body** (Inter, 300, fluid 16–17.5px, line-height 1.5, tracking -0.01em): The reading body. Line length capped at ~65–75ch. Weight steps to 325 in dark mode.
+- **Body** (Inter, 300, fluid 16–17.5px, line-height 1.5, tracking -0.01em): The reading body. Line length capped at ~65–75ch. Weight stays 300 in both modes.
 - **Label** (Satoshi, 500, 14px, tracking +0.05em): Section labels, small UI text, ghost buttons.
 
 ### Named Rules

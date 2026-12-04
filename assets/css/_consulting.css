@@ -17,7 +17,6 @@
 /* Individual Service Tier - Accordion */
 .service-tier {
     background: var(--background-card);
-    border-left: var(--border-width-accent) solid var(--brand-orange);
 }
 
 .service-tier__header {
@@ -217,7 +216,9 @@
     margin: var(--space-lg) 0;
     padding: 0;
     border: none;
-    border-left: var(--border-width-accent) solid var(--brand-orange);
+    /* 1px neutral rule, not a colored accent stripe: the quote and the
+       attribution carry the testimonial, the orange stays rare. */
+    border-left: var(--border-width) solid var(--border-color);
     padding-left: var(--space-lg);
 }
 
@@ -232,6 +233,9 @@
     line-height: var(--line-height-body);
     margin: 0 0 var(--space-sm) 0;
     text-wrap: balance;
+    /* At --font-base across the full column, lines ran ~90 characters.
+       Inter averages well under 1ch per character, so 54ch lands near 70. */
+    max-width: 54ch;
 }
 
 .testimonial__attribution {

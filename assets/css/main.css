@@ -878,79 +878,20 @@ body > .container > footer .footer-links {
    The footer form recedes. This one asks.
    ========================================================================== */
 
-.subscribe-cta {
+/* Essay signup: the same underline-only inline form as the footer (one
+   signup design site-wide), set directly after the essay body. */
+.essay-signup {
     margin-top: var(--space-2xl);
     margin-bottom: var(--space-xl);
 }
 
-.subscribe-cta label {
-    display: block;
-    font-family: var(--font-heading);
-    font-size: var(--font-base);
-    font-weight: var(--font-weight-medium);
-    color: var(--text-primary);
-    margin-bottom: var(--space-sm);
-}
-
-.subscribe-cta-fields {
-    display: flex;
-    gap: var(--space-sm);
-    max-width: 24rem;
-}
-
-.subscribe-cta input[type="email"] {
-    flex: 1;
-    min-width: 0;
-    font-family: var(--font-body);
-    font-size: var(--font-sm);
-    color: var(--text-primary);
-    background: transparent;
-    border: var(--border-width) solid var(--border-color);
-    padding: var(--space-xs) var(--space-sm);
-    transition: border-color var(--transition-fast);
-}
-
-.subscribe-cta input[type="email"]:focus {
-    outline: none;
-    border-color: var(--brand-orange);
-}
-
-.subscribe-cta input[type="email"]::placeholder {
-    color: var(--text-meta);
-    opacity: var(--opacity-subtle);
-}
-
-.subscribe-cta button {
-    font-family: var(--font-heading);
-    font-size: var(--font-sm);
-    font-weight: var(--font-weight-medium);
-    color: var(--brand-orange);
-    background: transparent;
-    border: var(--border-width) solid var(--brand-orange);
-    padding: var(--space-xs) var(--space-lg);
-    cursor: pointer;
-    white-space: nowrap;
-    transition: color var(--transition-fast), border-color var(--transition-fast);
-}
-
-.subscribe-cta button:hover {
-    color: var(--brand-orange-hover);
-    border-color: var(--brand-orange-hover);
-    box-shadow: var(--shadow-button-emphasis);
-}
-
-@media (max-width: 600px) {
-    .subscribe-cta-fields {
-        max-width: none;
-    }
-    .subscribe-cta input[type="email"] {
-        font-size: 16px; /* iOS auto-zoom prevention */
-    }
+.essay-signup .email-form {
+    margin-bottom: 0;
 }
 
 /* Related Reading: topic-based recommendations at essay/note footers
-   Date/type line + title + description. Sits after the essay signup form
-   and before the closing content-nav row. */
+   Date/type line + title + description. Sits after the essay signup and
+   before the closing content-nav row. */
 
 .related-reading {
     margin-top: var(--section-gap);
@@ -1529,7 +1470,7 @@ body > .container > footer .footer-links {
     blockquote {
         margin: var(--space-xl) 0;
         padding: var(--space-md) var(--space-lg);
-        border-left: var(--border-width-accent) solid var(--brand-orange);
+        /* The card background sets the quote apart; no accent stripe. */
         background: var(--background-card);
         font-style: italic;
         color: var(--text-secondary);
@@ -1545,7 +1486,7 @@ body > .container > footer .footer-links {
         /* Nested blockquotes */
         blockquote {
             margin: var(--space-md) 0;
-            border-left-color: var(--text-meta);
+            border-left: var(--border-width) solid var(--border-color);
         }
     }
 
@@ -2537,8 +2478,9 @@ div[style*="padding-bottom: 56.25%"] + p strong,
         justify-content: center;
     }
 
-    .subscribe-cta input[type="email"],
-    .subscribe-cta button {
+    /* The inline email input already pads its tap area on mobile (see the
+       .email-form input rule above); the Subscribe button needs the floor. */
+    .email-form button {
         min-height: var(--touch-target-min);
     }
 }
