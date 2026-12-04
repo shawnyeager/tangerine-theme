@@ -199,6 +199,22 @@ h1.display-title {
     }
 }
 
+/* Statement variant: a full-sentence thesis as the homepage H1 instead of
+   a name. Two steps down from the name size so a ~20-word sentence sets in
+   three lines on desktop rather than six; balanced so the last line isn't
+   a stub. */
+h1.display-title--statement {
+    font-size: var(--font-custom-32);
+    letter-spacing: var(--letter-spacing-tight-md);
+    text-wrap: balance;
+}
+
+@media (max-width: 600px) {
+    h1.display-title--statement {
+        font-size: var(--font-custom-24);
+    }
+}
+
 /* Global headings - use typography tokens for tight, consistent spacing */
 h2 {
     font-size: var(--font-custom-24);
@@ -1077,6 +1093,12 @@ body > .container > footer .footer-links {
 }
 
 /* Featured block — shared pattern for featured sections (essay, project, etc.) */
+/* Homepage Start here: hand-picked first reads, between the intro and the
+   latest essay. Same card rhythm as Recent writing. */
+.start-here {
+    margin-bottom: var(--section-gap);
+}
+
 .featured-block {
     margin-bottom: var(--section-gap);
 
