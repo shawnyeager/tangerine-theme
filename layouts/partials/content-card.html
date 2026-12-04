@@ -1,16 +1,21 @@
 {{/*
-Purpose: Single content card — title + description link block
+Purpose: Single content card — date/type line + title + description link block
 
 Used by: homepage recent writing, related reading, any content listing
-that shows title + description without dates.
+that shows a dated title + description. The meta line matches the
+/writing/ stream (month + year, then the singular type) so a reader can
+tell at a glance what they have already read.
 
 Context Expected:
 - .RelPermalink - Link URL
+- .Date - Publication date
+- .Type - Section type (essays, notes)
 - .Title - Display title
 - .Description - Optional description text
 */}}
 <article class="related-item">
     <a href="{{ .RelPermalink }}">
+        <span class="related-item-meta"><time datetime="{{ .Date.Format "2006-01-02" }}" class="related-item-date">{{ .Date.Format "Jan 2006" }}</time><span class="page-meta-separator" aria-hidden="true">·</span><span class="related-item-type">{{ .Type | singularize }}</span></span>
         <h3 class="related-item-title">{{ .Title }}</h3>
         {{- with .Description }}<span class="related-item-desc">{{ . }}</span>{{ end }}
     </a>

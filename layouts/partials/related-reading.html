@@ -1,62 +1,99 @@
 {{/*
 Purpose: Related reading section for essay and note footers
 
-Shows up to 3 related pieces based on shared topics. Falls back to most recent
-writing if no topic overlap exists. Excludes the current page.
+Shows up to 3 pieces worth reading next, in this order:
+1. Author picks from the optional `next:` frontmatter list. Each entry is a
+   public URL path ("/paper-compute/", "/notes/bitcoin-sales-cycle/"), a
+   bare essay slug ("paper-compute"), or a content path site.GetPage
+   resolves ("/essays/paper-compute"). Unresolved entries log a warning.
+2. Essays and notes that share topics with the current page, ranked by how
+   specific the shared topics are. Each shared topic scores 1000 divided by
+   the number of pages carrying it, so a niche topic (payments, 4 pages)
+   outranks a broad one (ai, 20+ pages) and a page sharing both outranks
+   either. Ties go to the newer piece.
+3. The most recent writing, only if 1 and 2 leave open slots.
 
-Matches the homepage "Recent Writing" pattern: date + title + description.
+The current page is always excluded.
 
 Context Expected:
-- . (page context) - current page with .Params.topics, .Type, .Permalink
-- .Site.Taxonomies.topics - topic taxonomy for finding related content
+- . (page context) - current page with .Params.topics, optional .Params.next
+- site.Taxonomies.topics - topic taxonomy for page counts per topic
 
 Output: A "Keep reading" section, or nothing if < 2 pieces exist.
 */}}
 
 {{- $current := . -}}
-{{- $related := slice -}}
+{{- $limit := 3 -}}
+{{- $picked := slice -}}
+{{- $seen := dict $current.RelPermalink true -}}
+{{- $pool := where site.RegularPages "Type" "in" (slice "essays" "notes") -}}
+{{- if and (not hugo.IsServer) (eq hugo.Environment "production") -}}
+  {{- $pool = where $pool "Draft" false -}}
+{{- end -}}
 
-{{/* Collect pages sharing topics with current page */}}
+{{/* 1. Author picks */}}
+{{- range slice | append (.Params.next | default slice) -}}
+  {{- $ref := . -}}
+  {{- $p := site.GetPage $ref -}}
+  {{- if not $p -}}
+    {{- with where $pool "RelPermalink" (printf "/%s/" (trim $ref "/")) -}}
+      {{- $p = index . 0 -}}
+    {{- end -}}
+  {{- end -}}
+  {{- with $p -}}
+    {{- if and (not (index $seen .RelPermalink)) (lt (len $picked) $limit) -}}
+      {{- $picked = $picked | append . -}}
+      {{- $seen = merge $seen (dict .RelPermalink true) -}}
+    {{- end -}}
+  {{- else -}}
+    {{- warnf "related-reading: %s lists next %q, which matches no page" $current.File.Path $ref -}}
+  {{- end -}}
+{{- end -}}
+
+{{/* 2. Shared topics, weighted by specificity */}}
 {{- with .Params.topics -}}
-  {{- $seen := dict -}}
-  {{- range $topic := . -}}
-    {{- with index $current.Site.Taxonomies.topics $topic -}}
-      {{- range .Pages -}}
-        {{- if ne .Permalink $current.Permalink -}}
-          {{- if not (index $seen .Permalink) -}}
-            {{- $seen = merge $seen (dict .Permalink true) -}}
-            {{- $related = $related | append . -}}
+  {{- $topics := . -}}
+  {{- $scored := slice -}}
+  {{- range $pool -}}
+    {{- if not (index $seen .RelPermalink) -}}
+      {{- $score := 0 -}}
+      {{- range $t := .Params.topics -}}
+        {{- if in $topics $t -}}
+          {{- with index site.Taxonomies.topics ($t | urlize) -}}
+            {{- $score = add $score (div 1000 (len .Pages)) -}}
           {{- end -}}
         {{- end -}}
       {{- end -}}
+      {{- if gt $score 0 -}}
+        {{/* Fold the date into the sort key so ties break newest-first. */}}
+        {{- $key := add (mul $score 10000000000) .Date.Unix -}}
+        {{- $scored = $scored | append (dict "page" . "key" $key) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+  {{- range sort $scored "key" "desc" -}}
+    {{- if lt (len $picked) $limit -}}
+      {{- $picked = $picked | append .page -}}
+      {{- $seen = merge $seen (dict .page.RelPermalink true) -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
 
-{{/* If insufficient topic matches, fill from recent writing */}}
-{{- if lt (len $related) 3 -}}
-  {{- $essays := where .Site.RegularPages "Type" "essays" -}}
-  {{- $notes := where .Site.RegularPages "Type" "notes" -}}
-  {{- $all := union $essays $notes -}}
-  {{- $all = sort $all "Date" "desc" -}}
-  {{- $seen := dict -}}
-  {{- range $related -}}
-    {{- $seen = merge $seen (dict .Permalink true) -}}
-  {{- end -}}
-  {{- range $all -}}
-    {{- if and (ne .Permalink $current.Permalink) (not (index $seen .Permalink)) -}}
-      {{- if lt (len $related) 3 -}}
-        {{- $related = $related | append . -}}
-      {{- end -}}
+{{/* 3. Fill open slots with the most recent writing */}}
+{{- if lt (len $picked) $limit -}}
+  {{- range sort $pool "Date" "desc" -}}
+    {{- if and (not (index $seen .RelPermalink)) (lt (len $picked) $limit) -}}
+      {{- $picked = $picked | append . -}}
+      {{- $seen = merge $seen (dict .RelPermalink true) -}}
     {{- end -}}
   {{- end -}}
 {{- end -}}
 
 {{/* Only render if we have at least 2 related pieces */}}
-{{- if ge (len $related) 2 -}}
+{{- if ge (len $picked) 2 -}}
 <section class="related-reading" aria-label="Related reading">
     <h2 class="section-label-small">Keep reading</h2>
-    {{- range first 3 $related }}
+    {{- range $picked }}
     {{- partial "content-card.html" . -}}
     {{- end }}
 </section>

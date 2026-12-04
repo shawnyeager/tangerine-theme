@@ -925,7 +925,10 @@ body > .container > footer .footer-links {
 }
 
 .related-item {
-    margin-bottom: var(--space-md);
+    /* Each item opens with a date line, so the gap between items has to be
+       clearly larger than the title/description gap (--space-xs) or the
+       next item's date reads as a trailer of the previous description. */
+    margin-bottom: var(--space-lg);
 }
 
 .related-item:last-of-type {
@@ -971,7 +974,7 @@ body > .container > footer .footer-links {
     font-size: var(--font-sm);
     color: var(--text-secondary);
     line-height: var(--line-height-body);
-    /* Clearly tighter than the inter-item gap (--space-md) so each title
+    /* Clearly tighter than the inter-item gap (--space-lg) so each title
        pairs with its description, but not the near-zero --space-3xs that
        had them almost touching. */
     margin-top: var(--space-xs);
@@ -1273,7 +1276,8 @@ body > .container > footer .footer-links {
     }
 }
 
-.writing-item-meta {
+.writing-item-meta,
+.related-item-meta {
     display: flex;
     align-items: center;
     gap: var(--space-xs);
@@ -1281,14 +1285,16 @@ body > .container > footer .footer-links {
     margin-bottom: var(--space-3xs);
 }
 
-.writing-item-date {
+.writing-item-date,
+.related-item-date {
     font-size: var(--font-sm);
     color: var(--text-meta);
     font-variant-numeric: tabular-nums;
 }
 
 
-.writing-item-type {
+.writing-item-type,
+.related-item-type {
     font-size: var(--font-xs);
     font-weight: var(--font-weight-normal);
     letter-spacing: var(--letter-spacing-wide);
