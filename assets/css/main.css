@@ -138,11 +138,12 @@ h1 {
 }
 
 /* End mark: the brand's home square, shrunk to x-height, closing the last
-   paragraph of an essay or note the way a magazine piece ends. Targets the
-   last direct-child paragraph that is not an aside, so series notes,
-   acknowledgments and footnotes after it don't take the mark. Decorative
-   pseudo-element: invisible to assistive tech. */
-:is(.essay-body, .note-body) > p:not(.aside):not(:has(~ p:not(.aside)))::after {
+   paragraph of an essay or note the way a magazine piece ends. Targets a
+   direct-child paragraph followed by nothing but asides (series notes) and
+   footnotes. A piece that ends on a list, quote or figure gets no mark
+   rather than one stranded mid-page. Decorative pseudo-element: invisible
+   to assistive tech. */
+:is(.essay-body, .note-body) > p:not(.aside):not(:has(~ :not(.aside, .footnotes)))::after {
     content: '';
     display: inline-block;
     width: var(--end-mark-size);
@@ -913,6 +914,7 @@ body > .container > footer .footer-links {
 
 .related-item-title {
     display: block;
+    overflow-wrap: break-word;  /* long product names or URLs in titles */
     /* Rendered as <h3> (heading font inherited from the global h1–h6 rule);
        neutralize UA heading margins and give it an explicit step on the
        homepage scale so it reads as a title and doesn't collapse to body
@@ -1265,6 +1267,7 @@ body > .container > footer .footer-links {
 
 .writing-item-title {
     display: block;
+    overflow-wrap: break-word;
     font-family: var(--font-heading);
     font-size: var(--font-xl);
     font-weight: var(--font-weight-list-title);

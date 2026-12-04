@@ -21,6 +21,12 @@
     transition: color var(--transition-instant);
 }
 
+.chat-header-trigger svg {
+    display: block;
+    width: var(--chat-icon-size);
+    height: var(--chat-icon-size);
+}
+
 .chat-header-trigger:hover {
     color: var(--brand-orange);
 }
@@ -28,10 +34,10 @@
 @media (max-width: 600px) {
     .chat-header-trigger {
         top: 4px;
-        /* (touch-target-min - 18px icon) / 2 on each side = 48px target;
+        /* (touch-target-min - icon) / 2 on each side = 48px target;
            the negative margin keeps the icon where it was. */
-        padding: calc((var(--touch-target-min) - 18px) / 2);
-        margin: calc((18px - var(--touch-target-min)) / 2);
+        padding: calc((var(--touch-target-min) - var(--chat-icon-size)) / 2);
+        margin: calc((var(--chat-icon-size) - var(--touch-target-min)) / 2);
     }
 }
 

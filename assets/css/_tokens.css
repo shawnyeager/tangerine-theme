@@ -222,7 +222,6 @@
 
     /* Border Width */
     --border-width: 1px;
-    --border-width-accent: 4px;
     /* Float-to-text cap alignment
        Offsets a float's top edge to align with adjacent text cap line.
        Derived: (line-height 1.5 - Inter cap ratio 1490/2048) / 2 = 0.3865em */
@@ -258,6 +257,7 @@
     --focus-ring-width: 2px;
     --focus-ring-offset: 2px;
     --touch-target-min: 48px;
+    --chat-icon-size: 1.125rem;  /* 18px header chat icon; its mobile padding is derived from this */
     --dinkus-dot-size: 4px;
     /* End mark: the home square, shrunk to x-height and set after the last
        word of an essay or note. em-based so it tracks the body text size. */

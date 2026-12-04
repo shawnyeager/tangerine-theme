@@ -52,14 +52,18 @@ Output: A "Keep reading" section, or nothing if < 2 pieces exist.
 
 {{/* 2. Shared topics, weighted by specificity */}}
 {{- with .Params.topics -}}
-  {{- $topics := . -}}
+  {{/* Compare urlized keys so "AI" and "ai" (or "Go to market" and
+       "go-to-market") count as the same topic, matching the taxonomy. */}}
+  {{- $topics := slice -}}
+  {{- range . }}{{ $topics = $topics | append (. | urlize) }}{{ end -}}
   {{- $scored := slice -}}
   {{- range $pool -}}
     {{- if not (index $seen .RelPermalink) -}}
       {{- $score := 0 -}}
-      {{- range $t := .Params.topics -}}
+      {{- range .Params.topics -}}
+        {{- $t := . | urlize -}}
         {{- if in $topics $t -}}
-          {{- with index site.Taxonomies.topics ($t | urlize) -}}
+          {{- with index site.Taxonomies.topics $t -}}
             {{- $score = add $score (div 1000 (len .Pages)) -}}
           {{- end -}}
         {{- end -}}

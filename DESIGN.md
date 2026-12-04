@@ -210,7 +210,10 @@ Body links in essays, notes, pages, and intros inherit the surrounding text colo
 `--overlay-scrim` is the dim behind modal dialogs (chat, keyboard help). It is tinted from `--text-primary` in light and `--background-body` in dark. Never a raw black overlay.
 
 ### Chat overlay
-A task dialog, not a terminal. Satoshi header, Inter conversation, hairline chrome, `--overlay-scrim` backdrop. Opens from the header trigger or typing `chat`. Esc, the close control, backdrop click, and the back button dismiss it. Replies render in full when they arrive. Session-limit and error states stay inside the dialog.
+A task dialog, not a terminal. Satoshi header, Inter conversation, hairline chrome, `--overlay-scrim` backdrop. Opens from the header trigger or typing `chat`. Esc, the close control, backdrop click, and the back button dismiss it. Replies render in full when they arrive. Session-limit and error states stay inside the dialog. The header trigger's icon is `--chat-icon-size`; on mobile its padding is derived from that and `--touch-target-min` so the tap area is 48px.
+
+### List item meta
+`partials/item-meta.html` renders the date + type line ("Oct 2026 · ESSAY") for every dated list: the writing stream, topic pages, and Keep reading. Pass the host list's class prefix (`writing-item`, `related-item`); both prefixes share one rule set. `content-card.html` takes `(dict "page" . "meta" false)` where a list should stay undated.
 
 ## 6. Do's and Don'ts (universal)
 

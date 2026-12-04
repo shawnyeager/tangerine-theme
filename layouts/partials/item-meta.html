@@ -1,0 +1,20 @@
+{{/*
+Purpose: Date + type line for a piece in a list ("Oct 2026 · ESSAY")
+
+One markup for every listing that dates its items: the /writing/ stream,
+topic pages, and Keep reading. Month + year, then the singular type.
+
+Parameters (dict):
+  page   (page, required): the essay or note
+  prefix (string, required): class prefix of the host list, e.g.
+         "writing-item" or "related-item". Renders <prefix>-meta,
+         <prefix>-date and <prefix>-type, which share one rule set in
+         main.css.
+
+Usage:
+  {{ partial "item-meta.html" (dict "page" . "prefix" "writing-item") }}
+*/}}
+{{- $prefix := .prefix -}}
+{{- with .page -}}
+<span class="{{ $prefix }}-meta"><time datetime="{{ .Date.Format "2006-01-02" }}" class="{{ $prefix }}-date">{{ .Date.Format "Jan 2006" }}</time><span class="page-meta-separator" aria-hidden="true">·</span><span class="{{ $prefix }}-type">{{ .Type | singularize }}</span></span>
+{{- end -}}

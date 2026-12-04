@@ -24,7 +24,7 @@ date/type line (the homepage list matches the live design without it).
 <article class="related-item">
     <a href="{{ .RelPermalink }}">
         {{- if $meta }}
-        <span class="related-item-meta"><time datetime="{{ .Date.Format "2006-01-02" }}" class="related-item-date">{{ .Date.Format "Jan 2006" }}</time><span class="page-meta-separator" aria-hidden="true">·</span><span class="related-item-type">{{ .Type | singularize }}</span></span>
+        {{ partial "item-meta.html" (dict "page" . "prefix" "related-item") }}
         {{- end }}
         <h3 class="related-item-title">{{ .Title }}</h3>
         {{- with .Description }}<span class="related-item-desc">{{ . }}</span>{{ end }}
