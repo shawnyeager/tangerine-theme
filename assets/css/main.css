@@ -200,18 +200,19 @@ h1.display-title {
 }
 
 /* Statement variant: a full-sentence thesis as the homepage H1 instead of
-   a name. One step below the name size so a ~20-word sentence holds to
-   about four lines, while staying the largest text on the page. Balanced
-   so the last line isn't a stub. */
+   a name. At 40px the ~20-word sentence stacked into a four-line slab;
+   32px holds it to about three lines and still clearly outranks every
+   list title below (--font-xl at most). Balanced so the last line isn't
+   a stub. */
 h1.display-title--statement {
-    font-size: var(--font-custom-40);
+    font-size: var(--font-custom-32);
     letter-spacing: var(--letter-spacing-tight-md);
     text-wrap: balance;
 }
 
 @media (max-width: 600px) {
     h1.display-title--statement {
-        font-size: var(--font-custom-32);
+        font-size: var(--font-2xl);
     }
 }
 
@@ -1038,6 +1039,71 @@ body > .container > footer .footer-links {
    latest essay. Same card rhythm as Recent writing. */
 .start-here {
     margin-bottom: var(--section-gap);
+}
+
+/* Homepage lists: titles only. Descriptions live on /writing/; here every
+   row is one scannable line so the page reads as a front door, not a
+   second archive. Picks are larger than recent rows so the two lists
+   don't read as one. */
+.home-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    li {
+        margin: 0;
+    }
+
+    a {
+        display: block;
+        padding-block: var(--space-xs);
+        font-family: var(--font-heading);
+        font-weight: var(--font-weight-list-title);
+        line-height: var(--line-height-title);
+        color: var(--text-primary);
+        text-decoration: none;
+        transition: color var(--transition-fast);
+
+        &:hover {
+            color: var(--brand-orange);
+        }
+    }
+}
+
+.home-list--picks a {
+    font-size: var(--font-xl);
+}
+
+.home-list--recent a {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-md);
+    font-size: var(--font-lg);
+}
+
+.home-list-date {
+    flex-shrink: 0;
+    font-family: var(--font-body);
+    font-size: var(--font-sm);
+    font-weight: var(--font-weight-normal);
+    color: var(--text-meta);
+    font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 600px) {
+    .home-list a {
+        min-height: var(--touch-target-min);
+        align-content: center;
+    }
+
+    .home-list--picks a {
+        font-size: var(--font-lg);
+    }
+
+    .home-list--recent a {
+        font-size: var(--font-base);
+    }
 }
 
 .featured-block {
