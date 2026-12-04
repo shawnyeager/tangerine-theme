@@ -2494,3 +2494,51 @@ div[style*="padding-bottom: 56.25%"] + p strong,
     }
 }
 
+
+/* ==========================================================================
+   Mobile tap targets: every link a thumb can hit reaches --touch-target-min.
+   ========================================================================== */
+@media (max-width: 600px) {
+    /* Closing-row links ("All writing", Zap) and essay topic pills sit alone
+       on their line, so a centered invisible pseudo-element extends the tap
+       area to 48px without changing the visible link. */
+    .content-nav a,
+    .topic-tags a {
+        position: relative;
+    }
+
+    .content-nav a::after,
+    .topic-tags a::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        height: var(--touch-target-min);
+        transform: translateY(-50%);
+    }
+
+    /* The /writing/ topic row wraps to several lines, where a pseudo-element
+       would overlap the row below. Give each link a real 48px line instead. */
+    .writing-topics {
+        row-gap: 0;
+        column-gap: var(--space-md);
+    }
+
+    .writing-topics a {
+        display: inline-flex;
+        align-items: center;
+        min-height: var(--touch-target-min);
+    }
+
+    /* Single-letter footer links (X) were 48px tall but only ~41px wide. */
+    .footer-links a {
+        min-width: var(--touch-target-min);
+        justify-content: center;
+    }
+
+    .subscribe-cta input[type="email"],
+    .subscribe-cta button {
+        min-height: var(--touch-target-min);
+    }
+}

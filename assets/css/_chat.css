@@ -28,8 +28,10 @@
 @media (max-width: 600px) {
     .chat-header-trigger {
         top: 4px;
-        padding: 10px;  /* Derived: (touch-target-min - 18px icon) / 2, not a token */
-        margin: -10px;
+        /* (touch-target-min - 18px icon) / 2 on each side = 48px target;
+           the negative margin keeps the icon where it was. */
+        padding: calc((var(--touch-target-min) - 18px) / 2);
+        margin: calc((18px - var(--touch-target-min)) / 2);
     }
 }
 
