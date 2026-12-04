@@ -918,7 +918,8 @@ body > .container > footer .footer-links {
 }
 
 /* Related Reading: topic-based recommendations at essay/note footers
-   Title + description, no dates. Sits after content-nav at essay/note bottom. */
+   Date/type line + title + description. Sits after the essay signup form
+   and before the closing content-nav row. */
 
 .related-reading {
     margin-top: var(--section-gap);
@@ -1842,10 +1843,27 @@ a.back-link:hover {
     gap: var(--para-gap-long-form);
 }
 
-/* When content-nav has action link (e.g., essays with Zap + back link)
-   Zero margin - last paragraph's margin-bottom provides spacing and flexes with light/dark */
-.content-nav:has(.action-link) {
-    margin-top: 0;
+/* Back link + action link (essays and notes: "All writing" and Zap) share
+   one closing row after Keep reading: back on the left, action on the right.
+   Wraps to two lines on narrow screens without reordering focus. */
+.content-nav:has(.back-link):has(.action-link) {
+    margin-top: var(--section-gap);
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-sm) var(--space-lg);
+}
+
+/* Quiet action: a secondary gesture (Zap) that must not compete with the
+   newsletter form or the back link. Meta color at rest, orange on hover. */
+.action-link--quiet {
+    color: var(--text-meta);
+    font-weight: var(--font-weight-normal);
+
+    &:hover {
+        color: var(--brand-orange);
+    }
 }
 
 /* Remove touch target from content-nav links so spacing matches paragraph rhythm */
