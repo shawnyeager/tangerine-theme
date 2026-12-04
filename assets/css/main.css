@@ -1041,10 +1041,65 @@ body > .container > footer .footer-links {
     margin-bottom: var(--section-gap);
 }
 
-/* Homepage lists: titles only. Descriptions live on /writing/; here every
-   row is one scannable line so the page reads as a front door, not a
-   second archive. Picks are larger than recent rows so the two lists
-   don't read as one. */
+/* Start here picks: one row per pick, title left and description right,
+   each row opened by a hairline that turns orange on hover. The two-column
+   row keeps each pick a distinct unit instead of three stacked
+   title+description pairs (the old "wall of text"). Stacks below 600px. */
+.picks {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.pick {
+    margin: 0;
+
+    a {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+        column-gap: var(--space-lg);
+        align-items: baseline;
+        padding-block: var(--space-md);
+        border-top: var(--border-width) solid var(--border-color);
+        color: var(--text-primary);
+        text-decoration: none;
+        transition: border-color var(--transition-fast), color var(--transition-fast);
+
+        &:hover {
+            border-top-color: var(--brand-orange);
+            color: var(--brand-orange);
+        }
+    }
+}
+
+@media (max-width: 600px) {
+    .pick a {
+        grid-template-columns: 1fr;
+    }
+
+    .pick .pick-title {
+        margin-bottom: var(--space-xs);
+    }
+}
+
+.pick-title {
+    color: inherit;  /* beat the global h3 color so hover turns it orange */
+    font-size: var(--font-lg);
+    font-weight: var(--font-weight-list-title);
+    line-height: var(--line-height-title);
+    margin: 0;
+}
+
+.pick-desc {
+    font-size: var(--font-sm);
+    line-height: var(--line-height-body);
+    color: var(--text-meta);
+    margin: 0;
+    text-wrap: pretty;
+}
+
+/* Recent writing: one line per piece, month right-aligned. The index
+   counterpart to the picks above; descriptions live on /writing/. */
 .home-list {
     list-style: none;
     margin: 0;
@@ -1070,10 +1125,6 @@ body > .container > footer .footer-links {
     }
 }
 
-.home-list--picks a {
-    font-size: var(--font-xl);
-}
-
 .home-list--recent a {
     display: flex;
     align-items: baseline;
@@ -1095,10 +1146,6 @@ body > .container > footer .footer-links {
     .home-list a {
         min-height: var(--touch-target-min);
         align-content: center;
-    }
-
-    .home-list--picks a {
-        font-size: var(--font-lg);
     }
 
     .home-list--recent a {
