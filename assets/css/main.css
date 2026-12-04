@@ -137,6 +137,21 @@ h1 {
     background-color: var(--brand-orange);
 }
 
+/* End mark: the brand's home square, shrunk to x-height, closing the last
+   paragraph of an essay or note the way a magazine piece ends. Targets the
+   last direct-child paragraph that is not an aside, so series notes,
+   acknowledgments and footnotes after it don't take the mark. Decorative
+   pseudo-element: invisible to assistive tech. */
+:is(.essay-body, .note-body) > p:not(.aside):not(:has(~ p:not(.aside)))::after {
+    content: '';
+    display: inline-block;
+    width: var(--end-mark-size);
+    height: var(--end-mark-size);
+    margin-left: var(--end-mark-gap);
+    background-color: var(--brand-orange);
+    vertical-align: baseline;
+}
+
 /* Home square - dot in outlined square (share site).
    DO NOT REMOVE: this is the home icon for s.shawnyeager.com when
    favicon_style = "dot" is set in hugo.toml. The class is generated

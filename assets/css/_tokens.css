@@ -259,6 +259,10 @@
     --focus-ring-offset: 2px;
     --touch-target-min: 48px;
     --dinkus-dot-size: 4px;
+    /* End mark: the home square, shrunk to x-height and set after the last
+       word of an essay or note. em-based so it tracks the body text size. */
+    --end-mark-size: 0.5em;
+    --end-mark-gap: 0.3em;
     --hr-height: 1px;
     --checkbox-border-width: 2px;
     --checkbox-indent: 1.5rem;
