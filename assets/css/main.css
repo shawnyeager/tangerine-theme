@@ -882,9 +882,13 @@ body > .container > footer .footer-links {
 }
 
 .related-item {
-    /* Each item opens with a date line, so the gap between items has to be
-       clearly larger than the title/description gap (--space-xs) or the
-       next item's date reads as a trailer of the previous description. */
+    margin-bottom: var(--space-md);
+}
+
+/* Keep reading items open with a date line, so the gap between them has to
+   be clearly larger than the title/description gap (--space-xs) or the next
+   item's date reads as a trailer of the previous description. */
+.related-reading .related-item {
     margin-bottom: var(--space-lg);
 }
 
