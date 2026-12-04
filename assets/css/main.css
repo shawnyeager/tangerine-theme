@@ -200,18 +200,18 @@ h1.display-title {
 }
 
 /* Statement variant: a full-sentence thesis as the homepage H1 instead of
-   a name. Two steps down from the name size so a ~20-word sentence sets in
-   three lines on desktop rather than six; balanced so the last line isn't
-   a stub. */
+   a name. One step below the name size so a ~20-word sentence holds to
+   about four lines, while staying the largest text on the page. Balanced
+   so the last line isn't a stub. */
 h1.display-title--statement {
-    font-size: var(--font-custom-32);
+    font-size: var(--font-custom-40);
     letter-spacing: var(--letter-spacing-tight-md);
     text-wrap: balance;
 }
 
 @media (max-width: 600px) {
     h1.display-title--statement {
-        font-size: var(--font-custom-24);
+        font-size: var(--font-custom-32);
     }
 }
 
