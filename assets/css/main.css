@@ -153,15 +153,11 @@ h1 {
     vertical-align: baseline;
 }
 
-/* Home square - dot in outlined square (share site).
-   DO NOT REMOVE: this is the home icon for s.shawnyeager.com when
-   favicon_style = "dot" is set in hugo.toml. The class is generated
-   dynamically by layouts/partials/header.html as
-   `home-square home-square--{{ favicon_style }}`, so grepping the theme
-   for `.home-square--dot` will return zero hits even though the rule is
-   live in production. Was deleted twice during cleanup passes; please don't
-   make it three. The `--outlined` variant lives elsewhere on the same
-   pattern, same rules apply if it returns. */
+.home-square--outlined {
+    background-color: transparent;
+    border: var(--home-square-border-width) solid var(--brand-orange);
+}
+
 .home-square--dot {
     background-color: transparent;
     border: var(--home-square-border-width) solid var(--brand-orange);
