@@ -88,7 +88,7 @@
     --text-primary: light-dark(#1a1a1a, #f0f2f6);
     --text-secondary: light-dark(#444, #d7dae0);
     --text-meta: light-dark(#666, #a2a6ad);
-    --text-subtle: light-dark(#717171, #808891);  /* 4.76:1 and 4.82:1 on --background-body (AA) */
+    --text-subtle: light-dark(#717171, #808891);
     --text-bold: light-dark(#1a1a1a, #f5f8fc);
     --text-on-brand: light-dark(#ffffff, #151b23);  /* Contrasting text for brand-color backgrounds (buttons on orange); dark value tracks --background-body */
     --highlight-bg: light-dark(#fef3cd, #232932);  /* soft yellow / cool charcoal */
