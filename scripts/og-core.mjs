@@ -1,21 +1,33 @@
 // Shared Open Graph image renderer for tangerine-theme consumers.
 //
-// This is the single source of truth for OG card colors and rendering. Sites
-// (shawnyeager.com, shawnyeager-share) install the theme as an npm dependency
-// and import { OG_COLORS, renderOG } from here, then supply their own content
-// discovery, per-site layout config, and file output. Satori cannot read CSS
-// custom properties at build time, so OG_COLORS mirrors the dark side of the
-// theme tokens by hand. Keep it in lockstep with assets/css/_tokens.css.
+// Sites install the theme as an npm dependency and import { OG_COLORS, renderOG }
+// from here, then supply their own content discovery, per-site layout config,
+// and file output. Satori cannot read CSS custom properties, so OG_COLORS is
+// the dark half of the light-dark() tokens, parsed from assets/css/_tokens.css.
 
+import { readFileSync } from 'node:fs';
 import satori from 'satori';
 import { Resvg } from '@resvg/resvg-js';
+import { parseLightDarkColors } from './token-colors.mjs';
+
+const tokenColors = parseLightDarkColors(
+  readFileSync(new URL('../assets/css/_tokens.css', import.meta.url), 'utf8'),
+);
+
+function tokenDark(name) {
+  const pair = tokenColors.get(name);
+  if (!pair) {
+    throw new Error(`${name} is not a light-dark(#hex, #hex) token in assets/css/_tokens.css`);
+  }
+  return pair.dark;
+}
 
 // OG cards render on the site's dark-mode surface.
 export const OG_COLORS = {
-  bg: '#151b23', // --background-body (dark)
-  title: '#f0f2f6', // --text-primary (dark)
-  accent: '#FF5733', // --brand-orange (dark)
-  domain: '#a2a6ad', // --text-meta (dark)
+  bg: tokenDark('--background-body'),
+  title: tokenDark('--text-primary'),
+  accent: tokenDark('--brand-orange'),
+  domain: tokenDark('--text-meta'),
 };
 
 // Reference geometry. Sites may pass their own `layouts` to override.

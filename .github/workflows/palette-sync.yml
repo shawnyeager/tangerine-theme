@@ -1,0 +1,37 @@
+name: Palette sync
+
+on:
+  pull_request:
+    paths:
+      - assets/css/**
+      - layouts/partials/head/meta-tags.html
+      - layouts/partials/rss-channel.xml
+      - scripts/og-core.mjs
+      - scripts/token-colors.mjs
+      - scripts/check-palette-sync.mjs
+      - scripts/check-palette-sync.test.mjs
+      - package.json
+      - .github/workflows/palette-sync.yml
+  push:
+    branches: [master]
+    paths:
+      - assets/css/**
+      - layouts/partials/head/meta-tags.html
+      - layouts/partials/rss-channel.xml
+      - scripts/og-core.mjs
+      - scripts/token-colors.mjs
+      - scripts/check-palette-sync.mjs
+      - scripts/check-palette-sync.test.mjs
+      - package.json
+      - .github/workflows/palette-sync.yml
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Palette copies match design tokens
+        run: node --test scripts/check-palette-sync.test.mjs
