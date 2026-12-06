@@ -1,0 +1,29 @@
+name: Token contrast
+
+on:
+  pull_request:
+    paths:
+      - assets/css/_tokens.css
+      - DESIGN.md
+      - scripts/check-token-contrast.mjs
+      - scripts/check-token-contrast.test.mjs
+      - .github/workflows/token-contrast.yml
+  push:
+    branches: [master]
+    paths:
+      - assets/css/_tokens.css
+      - DESIGN.md
+      - scripts/check-token-contrast.mjs
+      - scripts/check-token-contrast.test.mjs
+      - .github/workflows/token-contrast.yml
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Text tokens clear WCAG AA and match DESIGN.md
+        run: node --test scripts/check-token-contrast.test.mjs
