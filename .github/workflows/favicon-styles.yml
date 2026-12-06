@@ -1,0 +1,33 @@
+name: Favicon styles
+
+on:
+  pull_request:
+    paths:
+      - layouts/partials/header.html
+      - assets/css/main.css
+      - assets/css/_tokens.css
+      - assets/favicons/**
+      - scripts/check-favicon-styles.mjs
+      - scripts/check-favicon-styles.test.mjs
+      - .github/workflows/favicon-styles.yml
+  push:
+    branches: [master]
+    paths:
+      - layouts/partials/header.html
+      - assets/css/main.css
+      - assets/css/_tokens.css
+      - assets/favicons/**
+      - scripts/check-favicon-styles.mjs
+      - scripts/check-favicon-styles.test.mjs
+      - .github/workflows/favicon-styles.yml
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Favicon style classes are literal and styled
+        run: node --test scripts/check-favicon-styles.test.mjs

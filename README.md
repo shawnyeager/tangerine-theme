@@ -53,7 +53,7 @@ Add these parameters to your site's `hugo.toml`:
 [params]
   # Theme configuration (REQUIRED)
   content_type = "essays"           # "essays" or "notes"
-  favicon_style = "solid"           # "solid" or "outlined"
+  favicon_style = "solid"           # "solid", "outlined", or "dot"
   noindex = false                   # true to block search engines
 
   # Author information (REQUIRED - used in RSS, structured data, social cards)
@@ -94,7 +94,7 @@ Add these parameters to your site's `hugo.toml`:
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `content_type` | string | Content type: "essays" or "notes". Affects terminology in templates. |
-| `favicon_style` | string | Favicon: "solid" (filled square) or "outlined" (outlined square). |
+| `favicon_style` | string | Header square and favicon set: "solid" (filled), "outlined" (stroke), or "dot" (stroke with a center dot). |
 | `noindex` | boolean | Block search engines. Set `true` for workshop/notes sites. |
 
 ### Author Information (Required)

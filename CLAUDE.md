@@ -180,7 +180,7 @@ Sites using this theme must configure these parameters in their `hugo.toml`:
 [params]
   # Core settings (REQUIRED)
   content_type = "essays"           # "essays" or "notes" - affects terminology
-  favicon_style = "solid"           # "solid" or "outlined"
+  favicon_style = "solid"           # "solid", "outlined", or "dot"
   noindex = false                   # true to block search engines
 
   # Email signup (optional)
