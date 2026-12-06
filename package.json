@@ -7,7 +7,9 @@
     "./og": "./scripts/og-core.mjs"
   },
   "files": [
-    "scripts/og-core.mjs"
+    "scripts/og-core.mjs",
+    "scripts/token-colors.mjs",
+    "assets/css/_tokens.css"
   ],
   "peerDependencies": {
     "@resvg/resvg-js": ">=2",

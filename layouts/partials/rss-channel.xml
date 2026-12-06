@@ -13,8 +13,10 @@ Used by layouts/index.xml (home feed) and layouts/_default/list.xml (section fee
 {{- $ctx := .ctx -}}
 {{- $pages := .pages -}}
 {{- $fullContent := .fullContent -}}
-{{- /* Process feed.css through Hugo pipes for fingerprinting */ -}}
-{{- $feedCSS := resources.Get "css/feed.css" | minify | fingerprint -}}
+{{- /* Tokens first: feed.css uses var() and is not on the page stylesheet. */ -}}
+{{- $feedTokens := resources.Get "css/_tokens.css" -}}
+{{- $feedRules := resources.Get "css/feed.css" -}}
+{{- $feedCSS := slice $feedTokens $feedRules | resources.Concat "css/feed-bundle.css" | minify | fingerprint -}}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 {{ printf "<?xml-stylesheet href=%q type=\"text/css\"?>" $feedCSS.Permalink | safeHTML }}
 <rss version="2.0"
