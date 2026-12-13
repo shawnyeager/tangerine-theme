@@ -2241,6 +2241,7 @@ div[style*="padding-bottom: 56.25%"] + p strong,
     .email-form input[type="email"] {
         max-width: none;
         background: transparent;
+        font-size: var(--font-base); /* Prevent iOS Safari auto-zoom below --font-base */
         padding-top: var(--space-lg);
         margin-top: calc(var(--space-xs) - var(--space-lg));
     }
@@ -2440,28 +2441,50 @@ div[style*="padding-bottom: 56.25%"] + p strong,
         transform: translateY(-50%);
     }
 
-    /* The /writing/ topic row wraps to several lines, where a pseudo-element
-       would overlap the row below. Give each link a real 48px line instead. */
+    /* The /writing/ topic row wraps across lines. Keep row spacing tight while
+       giving each link vertical padding so adjacent rows stay readable and tappable. */
     .writing-topics {
-        row-gap: 0;
-        column-gap: var(--space-md);
+        column-gap: var(--space-sm);
+        row-gap: var(--space-xs);
     }
 
     .writing-topics a {
         display: inline-flex;
         align-items: center;
-        min-height: var(--touch-target-min);
+        padding-block: var(--space-2xs);
     }
 
-    /* Single-letter footer links (X) were 48px tall but only ~41px wide. */
+    /* Keep single-letter footer links (X) flush with sibling spacing while
+       extending their horizontal tap area to --touch-target-min via ::after. */
     .footer-links a {
-        min-width: var(--touch-target-min);
-        justify-content: center;
+        position: relative;
     }
 
-    /* The inline email input already pads its tap area on mobile (see the
-       .email-form input rule above); the Subscribe button needs the floor. */
+    .footer-links a::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 50%;
+        min-width: var(--touch-target-min);
+        width: 100%;
+        transform: translateX(-50%);
+    }
+
+    /* Keep Subscribe visually compact on mobile while extending its touch
+       target to --touch-target-min via a centered invisible pseudo-element. */
     .email-form button {
-        min-height: var(--touch-target-min);
+        position: relative;
+        align-self: center;
+    }
+
+    .email-form button::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        height: var(--touch-target-min);
+        transform: translateY(-50%);
     }
 }
