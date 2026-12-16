@@ -2419,19 +2419,20 @@ div[style*="padding-bottom: 56.25%"] + p strong,
 
 
 /* ==========================================================================
-   Mobile tap targets: every link a thumb can hit reaches --touch-target-min.
+   Mobile tap targets. The hit area is the ::after. The border box stays the
+   visible control. Wrapped topic rows cannot use a ::after: it covers the
+   next line, so those links use padding instead.
    ========================================================================== */
 @media (max-width: 600px) {
-    /* Closing-row links ("All writing", Zap) and essay topic pills sit alone
-       on their line, so a centered invisible pseudo-element extends the tap
-       area to 48px without changing the visible link. */
     .content-nav a,
-    .topic-tags a {
+    .topic-tags a,
+    .email-form button {
         position: relative;
     }
 
     .content-nav a::after,
-    .topic-tags a::after {
+    .topic-tags a::after,
+    .email-form button::after {
         content: '';
         position: absolute;
         left: 0;
@@ -2441,8 +2442,10 @@ div[style*="padding-bottom: 56.25%"] + p strong,
         transform: translateY(-50%);
     }
 
-    /* The /writing/ topic row wraps across lines. Keep row spacing tight while
-       giving each link vertical padding so adjacent rows stay readable and tappable. */
+    .email-form button {
+        align-self: center;
+    }
+
     .writing-topics {
         column-gap: var(--space-sm);
         row-gap: var(--space-xs);
@@ -2454,8 +2457,6 @@ div[style*="padding-bottom: 56.25%"] + p strong,
         padding-block: var(--space-2xs);
     }
 
-    /* Keep single-letter footer links (X) flush with sibling spacing while
-       extending their horizontal tap area to --touch-target-min via ::after. */
     .footer-links a {
         position: relative;
     }
@@ -2469,22 +2470,5 @@ div[style*="padding-bottom: 56.25%"] + p strong,
         min-width: var(--touch-target-min);
         width: 100%;
         transform: translateX(-50%);
-    }
-
-    /* Keep Subscribe visually compact on mobile while extending its touch
-       target to --touch-target-min via a centered invisible pseudo-element. */
-    .email-form button {
-        position: relative;
-        align-self: center;
-    }
-
-    .email-form button::after {
-        content: '';
-        position: absolute;
-        left: 0;
-        right: 0;
-        top: 50%;
-        height: var(--touch-target-min);
-        transform: translateY(-50%);
     }
 }

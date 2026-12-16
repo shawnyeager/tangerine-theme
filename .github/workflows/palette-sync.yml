@@ -10,6 +10,8 @@ on:
       - scripts/token-colors.mjs
       - scripts/check-palette-sync.mjs
       - scripts/check-palette-sync.test.mjs
+      - scripts/check-tap-targets.mjs
+      - scripts/check-tap-targets.test.mjs
       - package.json
       - .github/workflows/palette-sync.yml
   push:
@@ -22,6 +24,8 @@ on:
       - scripts/token-colors.mjs
       - scripts/check-palette-sync.mjs
       - scripts/check-palette-sync.test.mjs
+      - scripts/check-tap-targets.mjs
+      - scripts/check-tap-targets.test.mjs
       - package.json
       - .github/workflows/palette-sync.yml
 
@@ -35,3 +39,5 @@ jobs:
           fetch-depth: 0
       - name: Palette copies match design tokens
         run: node --test scripts/check-palette-sync.test.mjs
+      - name: Tap targets extend the hit area
+        run: node --test scripts/check-tap-targets.test.mjs
