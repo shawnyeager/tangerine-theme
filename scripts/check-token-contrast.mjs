@@ -2,6 +2,8 @@
 // and type labels use --text-subtle at --font-sm, so those pairs have to clear
 // WCAG AA on --background-body. DESIGN.md's color frontmatter and "light / dark"
 // prose pairs have to name the same hexes; the doc is not a second palette.
+// README.md is not a palette either: it kept the initial-commit hexes after
+// 7dcb546, weight 450 after d8c1391, and "weight compensation" after 8281838.
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -171,10 +173,47 @@ export function checkTokenContrast(tokensCss, designMd) {
   return errors;
 }
 
+function stripFences(markdown) {
+  return markdown.replace(/```[\s\S]*?```/g, '');
+}
+
+export function checkReadme(readme) {
+  const errors = [];
+  const prose = stripFences(readme);
+  const hexes = [...new Set(
+    [...prose.matchAll(/#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})\b/g)].map((match) => match[0]),
+  )];
+  if (hexes.length > 0) {
+    const drifted = hexes.filter((hex) => ['#1e1e1e', '#e8e8e8', '#ffffff', '#b8b8b8'].includes(normalizeHex(hex)));
+    const driftNote = drifted.length > 0
+      ? ` ${drifted.join(' and ')} ${drifted.length === 1 ? 'is' : 'are'} the initial-commit palette. 7dcb546 moved --background-body to #151b23 and left this list on #ffffff / #1e1e1e, with the dark text still #e8e8e8.`
+      : '';
+    errors.push(
+      `README.md hardcodes ${hexes.join(', ')}. This file is a second palette.` +
+      driftNote +
+      ' Delete the hex list. Colors live in assets/css/_tokens.css. DESIGN.md is already checked against those tokens.',
+    );
+  }
+  if (/\b450\b/.test(prose)) {
+    errors.push(
+      'README.md still says 450. d8c1391 moved --font-weight-list-title from 450 to 500, and --font-weight-body is 300 in both modes. ' +
+      'Do not copy a weight number into README. Weights live in assets/css/_tokens.css.',
+    );
+  }
+  if (/weight compensation/i.test(prose)) {
+    errors.push(
+      'README.md still says weight compensation. 8281838 set the dark-mode body weight to 300, the same as light. ' +
+      'Do not describe a separate dark-mode weight in README. Weights live in assets/css/_tokens.css.',
+    );
+  }
+  return errors;
+}
+
 export function checkRepo(root = repoRoot) {
   const tokensCss = fs.readFileSync(path.join(root, 'assets/css/_tokens.css'), 'utf8');
   const designMd = fs.readFileSync(path.join(root, 'DESIGN.md'), 'utf8');
-  return checkTokenContrast(tokensCss, designMd);
+  const readme = fs.readFileSync(path.join(root, 'README.md'), 'utf8');
+  return [...checkTokenContrast(tokensCss, designMd), ...checkReadme(readme)];
 }
 
 const isMain = process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href;

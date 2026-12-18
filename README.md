@@ -4,9 +4,9 @@ Hugo theme module for shawnyeager.com. A minimal, flexible theme for essays and 
 
 ## Features
 
-- Satoshi + Inter variable fonts with nuanced weight system (450 UI / 400 reading)
+- Satoshi + Inter variable fonts
 - Clean, readable typography with perfect fourth scale (1.333 ratio)
-- Automatic dark mode with weight compensation (follows system preference)
+- Automatic dark mode (follows system preference)
 - Responsive design (mobile-first, max-width: 700px)
 - Parameterized templates (essays vs notes)
 - Smart page title visibility system for semantic HTML
@@ -229,27 +229,14 @@ your-site/
 
 ## Design System
 
-### Colors
-
-- Brand Orange (light): `#d63900` (text implementation, WCAG AA compliant)
-- Brand Orange (dark): `#FF5733` (text implementation, WCAG AA compliant)
-- Visual brand: `#F84200` (used in brand bar, podcast art)
-- Background (light): `#ffffff` (white)
-- Background (dark): `#1e1e1e` (near black, 14.4:1 contrast)
-- Text primary (light): `#1a1a1a` (16.1:1 contrast)
-- Text primary (dark): `#e8e8e8` (14.4:1 contrast)
-- Text secondary (light): `#444` (7.5:1 contrast)
-- Text secondary (dark): `#b8b8b8` (5.5:1 contrast)
-- All color combinations are WCAG AA compliant for accessibility
+`assets/css/_tokens.css` is the palette and the type scale. `DESIGN.md` names the same color pairs.
 
 ### Typography
 
 - Satoshi variable font for headings/UI, Inter variable font for body text
 - Both fonts with system font fallbacks
-- Nuanced weight system: 450 for UI text, 400 for long-form reading
 - Perfect fourth typography scale (1.333 ratio)
 - Custom tokens for page titles (32px) and section headers (24px)
-- Dark mode weight compensation for optical correctness
 - Responsive font sizes optimized for readability
 
 ### Layout
