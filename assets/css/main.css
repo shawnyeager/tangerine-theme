@@ -240,9 +240,14 @@ p {
 /* Action link spacing now controlled by shortcode classes (.action-link, .secondary-link, .back-link)
    via margin-top - see Link Hierarchy section */
 
-ul {
+ul,
+ol {
     margin: var(--space-md) 0;
     padding-left: var(--space-lg);
+}
+
+ol {
+    font-variant-numeric: tabular-nums;
 }
 
 li {
@@ -1391,6 +1396,7 @@ body > .container > footer .footer-links {
 
 /* Reading content uses primary color for optimal contrast */
 .page-body p,
+.page-body li,
 .featured-block p {
     color: var(--text-primary);
 }
