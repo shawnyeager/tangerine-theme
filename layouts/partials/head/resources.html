@@ -24,8 +24,8 @@ Feature CSS:
   {{- $sources := slice $tokens $main -}}
   {{/* Feature CSS: keyboard-help (? modal), block easter egg ("block" anywhere),
        reading progress, chat (header trigger), V4V payment page (.com only),
-       consulting page (work-with-me) */}}
-  {{- range slice "_keyboard-help" "_block-easter-egg" "_reading-progress" "_chat" "_v4v" "_consulting" -}}
+       consulting page (work-with-me), editorial index list */}}
+  {{- range slice "_keyboard-help" "_block-easter-egg" "_reading-progress" "_chat" "_v4v" "_consulting" "_index-list" -}}
     {{- with resources.Get (printf "css/%s.css" .) }}{{ $sources = $sources | append . }}{{ end -}}
   {{- end -}}
   {{- $combined := $sources | resources.Concat "css/bundle.css" -}}

@@ -1,0 +1,9 @@
+{{/*
+Purpose: Quiet, unbulleted editorial index list for speaking appearances and routing links.
+Matches the visual grammar of .writing-item without bullets or resting underlines.
+*/}}
+{{- if strings.TrimSpace .Inner -}}
+<ul class="index-list">
+{{ .Inner }}
+</ul>
+{{- end -}}
