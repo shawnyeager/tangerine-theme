@@ -1,0 +1,41 @@
+{{/*
+Purpose: Single row inside {{< index-list >}}.
+
+Parameters:
+- title (string, required): Primary link title
+- url (string, required): Destination URL
+- meta (string, optional): Secondary metadata line (e.g., show and date, or short description)
+- event (string, optional): Plausible analytics event name
+*/}}
+{{- $title := .Get "title" -}}
+{{- $url := .Get "url" -}}
+{{- $meta := .Get "meta" -}}
+{{- $event := .Get "event" -}}
+{{- if not $title -}}{{- errorf "index-item shortcode: 'title' parameter is required in %s" .Position -}}{{- end -}}
+{{- if not $url -}}{{- errorf "index-item shortcode: 'url' parameter is required in %s" .Position -}}{{- end -}}
+<li class="index-item">
+    <a href="{{ $url }}" class="index-link{{ if $event }} plausible-event-name={{ $event }}{{ end }}">
+        <span class="index-title">{{ $title }}</span>
+        {{- with $meta }}
+        {{- $parts := split . " · " -}}
+        {{- if eq (len $parts) 2 -}}
+        {{- $lead := strings.TrimSpace (index $parts 0) -}}
+        {{- $date := strings.TrimSpace (index $parts 1) -}}
+        {{- $match := findRESubmatch `^(.*\S)\s+(\([^)]{1,24}\))$` $lead 1 -}}
+        {{- if not $match -}}
+        {{- $match = findRESubmatch `^(.*\S)\s+(\S+)$` $lead 1 -}}
+        {{- end -}}
+        {{- if and $match $date -}}
+        {{- $groups := index $match 0 -}}
+        <span class="index-meta">{{ index $groups 1 }} <span class="index-meta-tail">{{ index $groups 2 }} · {{ $date }}</span></span>
+        {{- else if $date -}}
+        <span class="index-meta">{{ $lead }} <span class="index-meta-tail">· {{ $date }}</span></span>
+        {{- else -}}
+        <span class="index-meta">{{ $lead }}</span>
+        {{- end -}}
+        {{- else -}}
+        <span class="index-meta">{{ . }}</span>
+        {{- end -}}
+        {{- end }}
+    </a>
+</li>

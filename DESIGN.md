@@ -216,6 +216,9 @@ A task dialog, not a terminal. Satoshi header, Inter conversation, hairline chro
 ### Section Label & Contact Section
 Utility and hub pages (such as About, Contact, Media, and Work With Me) divide major blocks with `{{< section-label "..." >}}` (an uppercase Satoshi label preceded by a short Trust Revolution Orange bar). Direct contact channels always sit inside `.contact-section`, which renders `.info-pair` items as a single wrapping horizontal strip on desktop (`column-gap: var(--space-xl)`, `row-gap: var(--space-md)`) and a clean vertical stack on mobile (`<=600px`). Never fork `.contact-section` into page-specific variants.
 
+### Editorial Index List
+Unbulleted, hairline-ruled list (`{{< index-list >}}` + `{{< index-item title="..." meta="..." url="..." >}}`, optional `event` for Plausible) styled in `_index-list.css`. Mirrors `.writing-item`: Satoshi title with no resting underline (shifts to `--brand-orange` on hover/focus), muted Inter metadata (`tabular-nums`, `· <tail>` kept together), hairline dividers, and 48px full-row tap targets. Used for speaking appearances, routing links, and directory lists.
+
 ### List item meta
 `partials/item-meta.html` renders the date + type line ("Oct 2026 · ESSAY") for every dated list: the writing stream, topic pages, and Keep reading. Pass the host list's class prefix (`writing-item`, `related-item`); both prefixes share one rule set. `content-card.html` takes `(dict "page" . "meta" false)` where a list should stay undated.
 
