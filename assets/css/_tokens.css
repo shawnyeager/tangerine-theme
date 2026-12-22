@@ -9,10 +9,11 @@
    FONTS - Web Font Loading
 
    Dual-font system for visual hierarchy:
-   - Satoshi (43KB): Headings, nav, section labels - clear weight hierarchy
-   - Inter (352KB): Body text, lists, blockquotes - optimal readability
+   - Satoshi (37KB): Headings, nav, section labels - clear weight hierarchy
+   - Inter (149KB upright + 100KB italic): Body text, lists, blockquotes - optimal readability
 
-   Strategy: font-display: optional with preload eliminates layout shift
+   Strategy: font-display: optional with preload for upright faces eliminates layout shift;
+   metric-matched fallbacks stabilize uncached first paints; Inter italic uses swap (same metrics).
    ========================================================================== */
 
 @font-face {
@@ -20,7 +21,16 @@
     font-weight: 300 900;
     font-style: normal;
     font-display: optional;
-    src: url('/fonts/Satoshi-Variable.woff2') format('woff2-variations');
+    src: url('/fonts/Satoshi-Variable.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Satoshi Fallback';
+    src: local('Helvetica Neue'), local('Arial'), local('Roboto');
+    size-adjust: 104%;
+    ascent-override: 97%;
+    descent-override: 23%;
+    line-gap-override: 9.6%;
 }
 
 @font-face {
@@ -28,15 +38,24 @@
     font-weight: 300 700;
     font-style: normal;
     font-display: optional;
-    src: url('/fonts/Inter-Variable.woff2') format('woff2-variations');
+    src: url('/fonts/Inter-Variable.woff2') format('woff2');
 }
 
 @font-face {
     font-family: 'Inter';
     font-weight: 300 700;
     font-style: italic;
-    font-display: optional;
-    src: url('/fonts/Inter-Italic-Variable.woff2') format('woff2-variations');
+    font-display: swap;
+    src: url('/fonts/Inter-Italic-Variable.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Inter Fallback';
+    src: local('Helvetica Neue'), local('Arial'), local('Roboto');
+    size-adjust: 107%;
+    ascent-override: 90%;
+    descent-override: 22.5%;
+    line-gap-override: 0%;
 }
 
 /* ==========================================================================
@@ -102,20 +121,21 @@
     );
 
     /* Typography - Dual font system */
-    --font-heading: 'Satoshi', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-heading: 'Satoshi', 'Satoshi Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-body: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-monospace: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
-    --line-height-body: 1.5;
-    --line-height-title: 1.15;  /* Tight line-height for large display titles */
-    --line-height-heading: 1.3; /* Headings within content */
-    --line-height-reading: 1.5; /* Larger body text needs more leading */
-    --line-height-none: 1; /* Single-line elements (badges, icons) */
+    --line-height-body: 1.55;
+    --line-height-title: 1.15;    /* Tight line-height for large display titles */
+    --line-height-heading: 1.3;   /* In-content headings and multi-line list titles */
+    --line-height-reading: 1.6;   /* Generous leading for long-form Inter prose */
+    --line-height-none: 1;        /* Single-line elements (badges, icons, nav links) */
 
     /* Font Weights */
-    --font-weight-light: 300;     /* Lighter weight for dark mode */
+    --font-weight-light: 300;
     --font-weight-normal: 400;
-    --font-weight-body: 300;  /* Body text, 300 in both modes (main.css dark overrides keep it at 300) */
+    --font-weight-body: 400;        /* Variable Inter: 400 light, 365 dark (overrides in main.css) */
+    --font-weight-body-dark: 365;   /* Compensates for light-on-dark optical irradiation */
     --font-weight-list-title: 500;
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
@@ -126,7 +146,7 @@
     --letter-spacing-tight-lg: -0.025em;
     --letter-spacing-tight-md: -0.02em;
     --letter-spacing-wide: 0.05em;
-    --letter-spacing-body: -0.01em;
+    --letter-spacing-body: -0.005em;
 
     /* Spacing Tokens */
     --space-3xs: 0.125rem;       /* 2px - Optical nudges, near-zero gaps */
@@ -138,15 +158,24 @@
     --space-lg: 1.5rem;          /* 24px - Section internal spacing (meta groups, subsection headers) */
     --space-xl: 2rem;            /* 32px - Section breaks (page titles, content footers, back links) */
     --space-2xl: 3rem;           /* 48px - Major separations (header-main, main-footer, homepage sections) */
-    --container-mobile-h-padding: 1.25rem;  /* 20px - Mobile horizontal edges */
+    --space-3xl: 4rem;           /* 64px - Page header element stacks */
+    --container-mobile-h-padding: 1.25rem;  /* Legacy mobile floor token */
+    --container-h-padding: clamp(1.25rem, 0.535rem + 3.05vw, 2rem);  /* Fluid container gutters: 20px -> 32px */
+    --header-margin-bottom: clamp(2rem, 1.15rem + 3.6vw, 3rem);      /* Fluid header bottom gap: 32px -> 48px */
+    --heading-section-gap: clamp(2rem, 1.75rem + 0.8vw, 2.5rem);     /* Generous top margin for prose h2 */
     --icon-optical-adjust: 0.25rem;         /* 4px - SVG/icon alignment nudges */
 
     /* Long-form paragraph spacing (light mode default;
-       dark mode overrides to 1.375rem in main.css) */
+       dark mode overrides to --para-gap-long-form-dark in main.css) */
     --para-gap-long-form: 1.25rem;
+    --para-gap-long-form-dark: 1.375rem;
 
     /* Component Sizing */
     --content-max-width: 43.75rem;  /* 700px at 16px root, scales with root font-size */
+    --measure-excerpt: 64ch;        /* Reading-measure cap for secondary list descriptions */
+    --measure-quote: 54ch;          /* Reading-measure cap for testimonial pull quotes */
+    --email-form-max-width: 22rem;  /* Inline newsletter signup width */
+    --modal-width-sm: 20rem;        /* Compact dialog width (keyboard help) */
     --border-radius-sm: 2px;
     --border-radius-interactive: 4px;
     --border-radius-code: 4px;
@@ -200,13 +229,14 @@
 
     /* Content Elevation */
     --shadow-content-light: 0 1px 3px rgba(0, 0, 0, 0.15);  /* Dark mode overridden in main.css */
+    --shadow-content-dark: 0 2px 4px rgba(0, 0, 0, 0.4);
 
-    /* Typography - Heading colors (enhanced contrast in dark mode) */
-    --text-heading-h2: light-dark(#1a1a1a, #ffffff);
+    /* Typography - Heading colors (tinted near-white in dark mode) */
+    --text-heading-h2: light-dark(#1a1a1a, #f5f8fc);
     --text-heading-h3: light-dark(#1a1a1a, #f5f8fc);
     --text-heading-h4: light-dark(#1a1a1a, #f5f8fc);
     --text-heading-h5: light-dark(#1a1a1a, #d4dbe3);
-    /* Typography Scale (Perfect Fourth: 1.333) */
+    /* Typography Scale (fixed 16px root baseline) */
     --font-xs: 0.75rem;
     --font-sm: 0.875rem;
     --font-base: 1rem;
@@ -214,23 +244,35 @@
     --font-xl: 1.333rem;
     --font-2xl: 1.777rem;
 
-    /* Custom Typography Sizes */
-    --font-custom-56: 3.5rem;     /* 56px - Homepage display title */
-    --font-custom-40: 2.5rem;     /* 40px - Display title (mobile) */
+    /* Custom Typography Sizes (preserved for compatibility) */
+    --font-custom-56: 3.5rem;
+    --font-custom-40: 2.5rem;
     --font-custom-32: 2rem;
     --font-custom-24: 1.5rem;
+
+    /* Fluid Semantic Typography Roles (16px root; respects user font settings) */
+    --font-display: clamp(2.25rem, 1.55rem + 3vw, 3.5rem);
+    --font-title-page: clamp(1.625rem, 1.3rem + 1.37vw, 2.125rem);
+    --font-title-featured: clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem);
+    --font-heading-h2: clamp(1.25rem, 1.12rem + 0.55vw, 1.5rem);
+    --font-heading-h3: clamp(1.125rem, 1.04rem + 0.35vw, 1.3125rem);
+    --font-heading-h4: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+    --font-prose: clamp(1rem, 0.96rem + 0.16vw, 1.0625rem);
+    --font-intro: clamp(1rem, 0.92rem + 0.35vw, 1.125rem);
+    --font-nav: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
 
     /* Border Width */
     --border-width: 1px;
     /* Float-to-text cap alignment
        Offsets a float's top edge to align with adjacent text cap line.
-       Derived: (line-height 1.5 - Inter cap ratio 1490/2048) / 2 = 0.3865em */
-    --float-cap-offset: 0.3865em;
+       Derived: (line-height 1.6 - Inter cap ratio 1490/2048) / 2 = 0.4362em */
+    --float-cap-offset: 0.4362em;
 
     /* Content Element Sizing */
-    --avatar-size-sm: 7.5rem;       /* 120px at 16px root, scales with root font-size */
-    --avatar-size-lg: 16.25rem;     /* 260px at 16px root */
-    --avatar-size-lg-mobile: 10rem; /* 160px at 16px root */
+    --avatar-size-xs: 3rem;         /* 48px inline mobile testimonial avatar */
+    --avatar-size-sm: 7.5rem;       /* 120px desktop testimonial avatar */
+    --avatar-size-lg: 16.25rem;     /* 260px legacy large avatar */
+    --avatar-size-lg-mobile: clamp(8.5rem, 36vw, 10rem); /* 136px -> 160px mobile floated headshot */
     --skip-link-max-width: 260px;   /* Fixed — accessibility, not content */
     --image-size-lg: 12.5rem;       /* 200px at 16px root */
 
@@ -248,7 +290,7 @@
     --block-face-left: color-mix(in srgb, var(--brand-orange), black 35%);
 
     /* Component-specific tokens */
-    --home-square-size: 1.5rem;      /* 24px at 16px root, scales with root font-size */
+    --home-square-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); /* Fluid 20px -> 24px */
     --home-square-border-width: 3px;
     --focus-ring-width: 2px;
     --focus-ring-offset: 2px;

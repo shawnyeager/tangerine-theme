@@ -234,8 +234,8 @@
     margin: 0 0 var(--space-sm) 0;
     text-wrap: balance;
     /* At --font-base across the full column, lines ran ~90 characters.
-       Inter averages well under 1ch per character, so 54ch lands near 70. */
-    max-width: 54ch;
+       Inter averages well under 1ch per character, so --measure-quote lands near 70. */
+    max-width: var(--measure-quote);
 }
 
 .testimonial__attribution {
@@ -270,4 +270,35 @@
 .testimonial__title {
     color: var(--text-secondary);
     font-size: var(--font-sm);
+}
+
+/* Mobile testimonials: full-width quote above inline attribution + avatar */
+@media (max-width: 600px) {
+    .testimonial:has(.testimonial__avatar) {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        column-gap: var(--space-sm);
+        row-gap: var(--space-sm);
+        align-items: center;
+    }
+
+    .testimonial:has(.testimonial__avatar) .testimonial__quote {
+        grid-column: 1 / -1;
+        grid-row: 1;
+        margin-bottom: 0;
+    }
+
+    .testimonial__avatar {
+        float: none;
+        grid-column: 1;
+        grid-row: 2;
+        width: var(--avatar-size-xs);
+        height: var(--avatar-size-xs);
+        margin: 0;
+    }
+
+    .testimonial:has(.testimonial__avatar) .testimonial__attribution {
+        grid-column: 2;
+        grid-row: 2;
+    }
 }

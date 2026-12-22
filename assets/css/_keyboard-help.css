@@ -31,7 +31,7 @@
     background: var(--background-body);
     border: var(--border-width) solid var(--border-color);
     padding: var(--space-xl);
-    max-width: 320px;
+    max-width: var(--modal-width-sm);
     width: calc(100% - var(--space-xl) * 2);
     box-shadow: var(--shadow-content-light);
     transform: translateY(var(--space-sm));

@@ -17,7 +17,6 @@
     display: flex;
     align-items: center;
     position: relative;
-    top: 7px;
     transition: color var(--transition-instant);
 }
 
@@ -33,7 +32,6 @@
 
 @media (max-width: 600px) {
     .chat-header-trigger {
-        top: 4px;
         /* (touch-target-min - icon) / 2 on each side = 48px target;
            the negative margin keeps the icon where it was. */
         padding: calc((var(--touch-target-min) - var(--chat-icon-size)) / 2);
