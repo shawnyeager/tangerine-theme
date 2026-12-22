@@ -258,6 +258,10 @@ export function showChat() {
     if (sendBtn) sendBtn.disabled = true;
   }
 
+  function retryHint() {
+    return isMobile ? 'Tap → to try again.' : 'Press Enter to try again.';
+  }
+
   function errorCopy(status) {
     if (status === 400) {
       return 'That message could not be sent. Try shortening it. It is still in the field.';
@@ -266,9 +270,9 @@ export function showChat() {
       return 'This session is out of messages. The full diagnostic is at https://gtm.shawnyeager.com.';
     }
     if (status === 502 || status === 500) {
-      return 'The advisor is unavailable right now. Your message is still in the field. Press Enter to try again.';
+      return 'The advisor is unavailable right now. Your message is still in the field. ' + retryHint();
     }
-    return 'Could not connect. Your message is still in the field. Press Enter to try again.';
+    return 'Could not connect. Your message is still in the field. ' + retryHint();
   }
 
   // --- Markdown rendering ---
@@ -356,7 +360,7 @@ export function showChat() {
     busy = true;
     overlay.setAttribute('aria-busy', 'true');
     addMsg('user', text);
-    chatHistory.push({ role: 'user', content: text });
+    var priorHistory = chatHistory.slice(-8);
 
     var dots = document.createElement('div');
     dots.className = 'chat-msg chat-msg--thinking';
@@ -374,7 +378,7 @@ export function showChat() {
       headers: { 'Content-Type': 'application/json' },
       credentials: 'same-origin',
       signal: abortCtl.signal,
-      body: JSON.stringify({ message: text, history: chatHistory.slice(-8) }),
+      body: JSON.stringify({ message: text, history: priorHistory }),
     })
       .then(function(res) {
         if (!res.ok) {
@@ -387,8 +391,9 @@ export function showChat() {
       .then(function(data) {
         if (dismissed) return;
         dots.remove();
-        var reply = data.response || 'The advisor sent an empty reply. Press Enter to try again.';
+        var reply = data.response || 'The advisor sent an empty reply. ' + retryHint();
         addMsg('assistant', reply);
+        chatHistory.push({ role: 'user', content: text });
         chatHistory.push({ role: 'assistant', content: reply });
         if (data.done) {
           // Remaining is only present after a real turn. Already-limited

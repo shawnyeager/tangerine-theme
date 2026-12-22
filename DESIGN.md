@@ -17,31 +17,31 @@ colors:
   overlay-scrim: "light-dark(color-mix(in srgb, var(--text-primary) 50%, transparent), color-mix(in srgb, var(--background-body) 85%, transparent))"
 typography:
   display:
-    fontFamily: "Satoshi, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "3.5rem"
+    fontFamily: "Satoshi, 'Satoshi Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    fontSize: "clamp(2.25rem, 1.55rem + 3vw, 3.5rem)"
     fontWeight: 600
     lineHeight: 1.15
     letterSpacing: "-0.03em"
   headline:
-    fontFamily: "Satoshi, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "2rem"
+    fontFamily: "Satoshi, 'Satoshi Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    fontSize: "clamp(1.625rem, 1.3rem + 1.37vw, 2.125rem)"
     fontWeight: 600
-    lineHeight: 1.3
-    letterSpacing: "-0.025em"
+    lineHeight: 1.15
+    letterSpacing: "-0.03em"
   title:
-    fontFamily: "Satoshi, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "1.5rem"
+    fontFamily: "Satoshi, 'Satoshi Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    fontSize: "clamp(1.25rem, 1.12rem + 0.55vw, 1.5rem)"
     fontWeight: 600
     lineHeight: 1.3
     letterSpacing: "-0.02em"
   body:
-    fontFamily: "Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "1rem"
-    fontWeight: 300
-    lineHeight: 1.5
-    letterSpacing: "-0.01em"
+    fontFamily: "Inter, 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    fontSize: "clamp(1rem, 0.96rem + 0.16vw, 1.0625rem)"
+    fontWeight: 400
+    lineHeight: 1.6
+    letterSpacing: "-0.005em"
   label:
-    fontFamily: "Satoshi, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    fontFamily: "Satoshi, 'Satoshi Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
     fontSize: "0.875rem"
     fontWeight: 500
     lineHeight: 1.3
@@ -147,27 +147,28 @@ A tinted-neutral palette anchored by a single accent.
 
 ## 3. Typography
 
-**Display Font:** Satoshi (variable, 300–900) with `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif` fallback.
-**Body Font:** Inter (variable, 100–900, italic) with the same fallback.
+**Display Font:** Satoshi (variable, 300–900) with metric-matched `'Satoshi Fallback'` and `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`.
+**Body Font:** Inter (variable, 300–700, `opsz` 14–32, upright + italic) with metric-matched `'Inter Fallback'` and the same system stack.
 **Mono Font:** system stack only (SF Mono / Monaco / Cascadia Code / Roboto Mono / Consolas / Courier New).
 
 **Character:** Satoshi is geometric and modern, used for structure and UI. Inter is humanist and readable, used for long-form prose. The pairing creates hierarchy by font choice as well as size.
 
-The base size is fluid: `clamp(1rem, 0.965rem + 0.15vw, 1.09rem)` (16px → 17.5px). The scale follows a Perfect Fourth ratio (1.333).
+The document root stays at browser default (`100%`, respecting user zoom and font-size settings). Fluidity lives on semantic role tokens via `clamp()` rather than scaling `html`, keeping `rem` spacing and `--content-max-width` (`43.75rem` = 700px) predictable across viewports.
 
 ### Hierarchy
 
-- **Display** (Satoshi, 600, 56px / 40px mobile, line-height 1.15, tracking -0.03em): Hero use only.
-- **Headline** (Satoshi, 600, 32px, line-height 1.3, tracking -0.025em): Default H1.
-- **Title** (Satoshi, 600, 24px, line-height 1.3, tracking -0.02em): H2 / section headings.
-- **Body** (Inter, 300, fluid 16–17.5px, line-height 1.5, tracking -0.01em): The reading body. Line length capped at ~65–75ch. Weight stays 300 in both modes.
+- **Display** (Satoshi, 600, fluid `36px → 56px`, line-height 1.15, tracking -0.03em): Hero use only.
+- **Headline** (Satoshi, 600, fluid `26px → 34px`, line-height 1.15, tracking -0.03em): Page, essay, and note H1.
+- **Title** (Satoshi, 600, fluid `20px → 24px`, line-height 1.3, tracking -0.02em): H2 / section headings.
+- **Prose** (Inter, 400 light / 365 dark, fluid `16px → 17px`, line-height 1.6, tracking -0.005em): Unified reading body across essays, notes, and pages. Line length stays inside ~66–74ch on desktop and ~45–51ch on modern phones.
+- **Nav** (Satoshi, 500, fluid `15px → 16px`, line-height 1): Quiet header navigation that stays below prose size.
 - **Label** (Satoshi, 500, 14px, tracking +0.05em): Section labels, small UI text, ghost buttons.
 
 ### Named Rules
 
 **The Two-Font Rule.** Satoshi for structure (headings, nav, UI labels, buttons). Inter for prose (body, lists, blockquotes, captions). Never mix within an element; the contrast carries the hierarchy.
 
-**The Tight-Tracking Rule.** Headings use negative tracking (-0.02em to -0.03em) for optical density; body uses -0.01em. Wide tracking (+0.05em) is reserved for labels and small uppercase. Never mix tracking strategies within one element.
+**The Tight-Tracking Rule.** Headings use negative tracking (-0.02em to -0.03em) for optical density; prose uses -0.005em so Inter's optical-size axis carries character fit cleanly. Wide tracking (+0.05em) is reserved for labels and small uppercase. Never mix tracking strategies within one element.
 
 ## 4. Elevation
 

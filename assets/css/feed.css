@@ -32,6 +32,6 @@
   color: var(--text-primary);
   border-radius: var(--border-radius-interactive);
   font-family: var(--font-heading);
-  font-size: 20px;
-  line-height: 1.6;
+  font-size: var(--font-heading-h2);
+  line-height: var(--line-height-reading);
 }

@@ -48,10 +48,11 @@
 }
 
 html {
-    font-size: clamp(1rem, 0.965rem + 0.15vw, 1.09rem); /* 16px → 17.5px fluid */
     overflow-y: scroll; /* Prevent horizontal shift when scrollbar appears/disappears */
     scroll-behavior: smooth;
     hanging-punctuation: first last; /* Safari only; silently ignored elsewhere */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
 }
 
 body {
@@ -59,8 +60,6 @@ body {
     font-size: var(--font-base);
     font-weight: var(--font-weight-body);
     line-height: var(--line-height-body);
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
     color: var(--text-primary);
     background: var(--background-body);
     transition: background-color var(--transition-fast), color var(--transition-fast);
@@ -101,8 +100,8 @@ body::before {
 
 /*
  * Heading Letter-Spacing Strategy:
- * - Base: All headings use tight-md (-0.01em) for comfortable reading
- * - H1: Override to tight-lg (-0.02em) because larger text needs tighter spacing
+ * - Base: All headings use tight-md (-0.02em)
+ * - H1: Override to tight-lg (-0.025em) because larger text needs tighter spacing
  */
 h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-heading);
@@ -111,7 +110,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 h1 {
-    font-size: var(--font-custom-32);
+    font-size: var(--font-title-page);
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-heading);
     margin-bottom: var(--space-xl);
@@ -180,9 +179,9 @@ h1 {
     opacity: var(--opacity-high);
 }
 
-/* Homepage display title - large, prominent headline */
+/* Homepage display title - fluid prominent headline */
 h1.display-title {
-    font-size: var(--font-custom-56);
+    font-size: var(--font-display);
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-title);
     margin-top: 0;
@@ -190,34 +189,31 @@ h1.display-title {
     letter-spacing: var(--letter-spacing-tight-xl);
 }
 
-@media (max-width: 600px) {
-    h1.display-title {
-        font-size: var(--font-custom-40);  /* 40px - display title on mobile */
-    }
-}
-
-/* Global headings - use typography tokens for tight, consistent spacing */
+/* Global headings - fluid semantic scale with light-dark color tokens */
 h2 {
-    font-size: var(--font-custom-24);
+    font-size: var(--font-heading-h2);
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-heading);
-    margin-top: var(--space-lg);
+    color: var(--text-heading-h2);
+    margin-top: var(--space-xl);
     margin-bottom: var(--space-md);
 }
 
 h3 {
-    font-size: var(--font-xl);
+    font-size: var(--font-heading-h3);
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-heading);
-    margin-top: var(--space-md);
+    color: var(--text-heading-h3);
+    margin-top: var(--space-lg);
     margin-bottom: var(--space-sm);
 }
 
 h4 {
-    font-size: var(--font-lg);
+    font-size: var(--font-heading-h4);
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-heading);
-    margin-top: var(--space-sm);
+    color: var(--text-heading-h4);
+    margin-top: var(--space-md);
     margin-bottom: var(--space-xs);
 }
 
@@ -225,6 +221,7 @@ h5, h6 {
     font-size: var(--font-base);
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-heading);
+    color: var(--text-heading-h5);
     margin-top: var(--space-lg);
     margin-bottom: var(--space-xs);
 }
@@ -300,9 +297,8 @@ figcaption,
 }
 
 /* Long inline tokens (URLs, identifiers) shouldn't overflow the
-   reading column when balance can't help. Already paired on
-   .essay-title-single / .note-title-single; extend to in-body subheads. */
-:is(.essay-body, .note-body) :is(h2, h3, h4, h5, h6) {
+   reading column on narrow phones or at 200% zoom. */
+:is(.essay-body, .note-body, .page-body, .intro-body) :is(h2, h3, h4, h5, h6, p, li, blockquote) {
     overflow-wrap: break-word;
 }
 
@@ -543,8 +539,10 @@ p .action-link {
 .container {
     max-width: var(--content-max-width);
     margin: 0 auto;
-    /* Top padding adds brand-bar-height to compensate for overlay */
-    padding: calc(var(--space-xl) + var(--brand-bar-height)) var(--space-xl) 0;
+    /* Top padding compensates for fixed brand bar and notched-device safe areas */
+    padding-top: calc(var(--container-h-padding) + var(--brand-bar-height) + env(safe-area-inset-top, 0px));
+    padding-inline: max(var(--container-h-padding), env(safe-area-inset-left, 0px)) max(var(--container-h-padding), env(safe-area-inset-right, 0px));
+    padding-bottom: 0;
 }
 
 /* Header & Navigation
@@ -563,28 +561,33 @@ body > .container:first-of-type {
 /* Page-level site header spacing (not article headers) */
 body > .container > header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: var(--space-2xl);
+    align-items: center;
+    gap: var(--space-sm) var(--space-md);
+    margin-bottom: var(--header-margin-bottom);
 }
 
 .header-right {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: var(--space-lg);
+    min-width: 0;
 }
 
-nav {
+header nav {
     font-family: var(--font-heading);
-    font-size: var(--font-lg);
+    font-size: var(--font-nav);
     display: flex;
-    gap: var(--space-lg);
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs) var(--space-lg);
     margin-bottom: 0;
 }
 
 @media (max-width: 600px) {
     .header-right {
-        gap: var(--space-md); /* Match nav gap on mobile (16px vs desktop 24px) */
+        gap: var(--space-md); /* Match nav gap on mobile */
     }
 }
 
@@ -601,11 +604,12 @@ main {
     min-height: clamp(280px, 100dvh - 20rem, 620px);
 }
 
-nav a {
+header nav a {
     color: var(--text-secondary);
     font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-none);
     text-decoration: none;
-    /* Touch target via pseudo-element extending downward - text stays at top */
+    /* Touch target via centered pseudo-element */
     position: relative;
 
     &:hover,
@@ -614,12 +618,12 @@ nav a {
     }
 }
 
-nav a::after {
+header nav a::after {
     content: '';
     position: absolute;
-    top: 0;
+    top: 50%;
     left: 50%;
-    transform: translateX(-50%);
+    transform: translate(-50%, -50%);
     width: 100%;
     height: var(--touch-target-min);
     min-width: var(--touch-target-min);
@@ -635,7 +639,7 @@ nav a::after {
 body > .container > footer {
     margin-top: var(--space-2xl);
     padding-top: var(--space-sm);
-    padding-bottom: var(--space-xl);
+    padding-bottom: max(var(--space-xl), env(safe-area-inset-bottom, 0px));
     /* 70% opacity: strong enough to anchor footer on short pages,
        soft enough to avoid visual heaviness (Material Design uses
        similar values for medium-emphasis elements) */
@@ -698,7 +702,7 @@ body > .container > footer .footer-links {
     align-items: stretch;
     margin-bottom: var(--space-md);  /* 16px to footer links */
     flex-wrap: nowrap;
-    max-width: 22rem;
+    max-width: var(--email-form-max-width);
 }
 
 .email-form input[type="email"] {
@@ -718,6 +722,7 @@ body > .container > footer .footer-links {
 .email-form input[type="email"]:focus {
     outline: none;
     border-bottom-color: var(--brand-orange);
+    box-shadow: 0 var(--border-width) 0 0 var(--brand-orange);
 }
 
 /* Show validation hint only after user has typed something */
@@ -754,7 +759,8 @@ body > .container > footer .footer-links {
     text-decoration: none;
     transition: color var(--transition-fast);
     font-size: var(--font-sm);
-    font-family: var(--font-body);
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-normal);
     display: inline-flex;
     align-items: center;
     gap: 0;
@@ -802,7 +808,7 @@ body > .container > footer .footer-links {
 .site-intro {
     margin-bottom: calc(var(--section-gap) + var(--space-lg));
     color: var(--text-secondary);
-    font-size: var(--font-lg);
+    font-size: var(--font-intro);
     line-height: var(--line-height-reading);
 }
 
@@ -811,7 +817,7 @@ body > .container > footer .footer-links {
 /* Tagline - prominent subheadline */
 .intro-tagline {
     font-family: var(--font-heading);
-    font-size: var(--font-custom-24);
+    font-size: var(--font-heading-h2);
     font-weight: var(--font-weight-medium);
     color: var(--text-secondary);
     line-height: var(--line-height-heading);
@@ -918,11 +924,9 @@ body > .container > footer .footer-links {
     overflow-wrap: break-word;  /* long product names or URLs in titles */
     /* Rendered as <h3> (heading font inherited from the global h1–h6 rule);
        neutralize UA heading margins and give it an explicit step on the
-       homepage scale so it reads as a title and doesn't collapse to body
-       size. One step below body's neighbours, well under the --font-2xl
-       featured title above it. */
-    font-size: var(--font-lg);
-    line-height: var(--line-height-title);
+       homepage scale so it reads as a title and stays readable on 2 lines. */
+    font-size: var(--font-heading-h4);
+    line-height: var(--line-height-heading);
     margin: 0;
     font-weight: var(--font-weight-list-title);
 }
@@ -946,7 +950,7 @@ body > .container > footer .footer-links {
        which over-fills line 1 and drops a short stub on line 2. Cap at a
        proper reading measure so every excerpt shares one right edge. Shared
        by recent writing and the related-reading ("Keep reading") footer. */
-    max-width: 64ch;
+    max-width: var(--measure-excerpt);
     transition: color var(--transition-fast);
 }
 
@@ -958,18 +962,11 @@ body > .container > footer .footer-links {
 
 /* Homepage intro mobile adjustments */
 @media (max-width: 600px) {
-    /* Navigation - readable size with good tap targets */
-    nav a {
-        font-size: var(--font-base);
-    }
-
     .site-intro {
         margin-bottom: var(--space-2xl);
-        font-size: var(--font-base);
     }
 
     .intro-tagline {
-        font-size: var(--font-xl);
         margin-bottom: var(--space-xs);
     }
 
@@ -1029,7 +1026,7 @@ body > .container > footer .footer-links {
     margin-bottom: var(--section-gap);
 
     h3 {
-        font-size: var(--font-2xl);
+        font-size: var(--font-title-featured);
         font-weight: var(--font-weight-medium);
         line-height: var(--line-height-title);  /* Display-prominent title, match single-page essay titles */
         margin-top: 0;
@@ -1046,8 +1043,8 @@ body > .container > footer .footer-links {
 
     p {
         margin-bottom: var(--space-sm);
-        font-size: var(--font-base);
-        line-height: var(--line-height-body);
+        font-size: var(--font-prose);
+        line-height: var(--line-height-reading);
     }
 }
 
@@ -1129,7 +1126,7 @@ body > .container > footer .footer-links {
    ========================================================================== */
 
 .page-title {
-    font-size: var(--font-custom-32);
+    font-size: var(--font-title-page);
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-title);
     margin-top: 0;
@@ -1167,6 +1164,11 @@ body > .container > footer .footer-links {
     margin-top: var(--space-lg);
 }
 
+.page-body {
+    font-size: var(--font-prose);
+    line-height: var(--line-height-reading);
+}
+
 .all-essays {
     margin-top: var(--space-md);  /* 16px - matches section heading spacing */
 }
@@ -1197,7 +1199,7 @@ body > .container > footer .footer-links {
 
     a {
         font-family: var(--font-heading);
-        font-size: var(--font-base);
+        font-size: var(--font-sm);
         font-weight: var(--font-weight-normal);
         color: var(--text-meta);
         text-decoration: underline;
@@ -1270,7 +1272,8 @@ body > .container > footer .footer-links {
     display: block;
     overflow-wrap: break-word;
     font-family: var(--font-heading);
-    font-size: var(--font-xl);
+    font-size: var(--font-heading-h3);
+    line-height: var(--line-height-heading);
     font-weight: var(--font-weight-list-title);
     color: var(--text-primary);
     /* Rendered as <h2>; clear the UA top margin so item spacing stays
@@ -1284,6 +1287,7 @@ body > .container > footer .footer-links {
     font-size: var(--font-base);
     line-height: var(--line-height-body);
     color: var(--text-secondary);
+    max-width: var(--measure-excerpt);
 }
 
 .writing-pagination,
@@ -1315,6 +1319,7 @@ body > .container > footer .footer-links {
     margin-bottom: var(--space-xl);  /* Clear break before content begins */
     color: var(--text-meta);
     font-size: var(--font-sm);
+    font-variant-numeric: tabular-nums;
     display: flex;
     align-items: center;
     gap: var(--space-xs);
@@ -1330,7 +1335,7 @@ body > .container > footer .footer-links {
    text-wrap: balance inherited from the global heading rule. */
 .essay-title-single,
 .note-title-single {
-    font-size: var(--font-custom-32);
+    font-size: var(--font-title-page);
     font-weight: var(--font-weight-semibold);
     line-height: var(--line-height-title);
     margin-bottom: var(--space-xs);  /* Tight coupling to metadata below */
@@ -1340,14 +1345,23 @@ body > .container > footer .footer-links {
 
 .essay-body,
 .note-body {
-    font-size: var(--font-lg);
+    font-size: var(--font-prose);
     line-height: var(--line-height-reading);
 
     /* Paragraphs */
     p {
-        margin-bottom: var(--space-md);
+        margin-bottom: var(--para-gap-long-form);
         font-weight: var(--font-weight-body);
         color: var(--text-primary);
+    }
+
+    /* Section subheads clearly outweigh paragraph rhythm */
+    h2 {
+        margin-top: var(--heading-section-gap);
+    }
+
+    h3 {
+        margin-top: var(--space-xl);
     }
 
     /* Unordered lists */
@@ -1377,13 +1391,6 @@ body > .container > footer .footer-links {
     }
 }
 
-/* Long-form paragraph spacing - 0.75× line box (18px × 1.45 = 26.1px line box)
-   Light: 1.25rem (20px) = 0.77× line box
-   Dark: 1.375rem (22px) = 0.85× line box (compensates for perceived density) */
-:is(.essay-body, .note-body) p {
-    margin-bottom: var(--para-gap-long-form);
-}
-
 /* Long-form stacked CTAs - match paragraph rhythm */
 :is(.essay-body, .note-body) :is(
     .action-link + .action-link,
@@ -1406,7 +1413,7 @@ body > .container > footer .footer-links {
    despite similar properties — .site-intro is a layout container,
    .lead is a standalone text treatment. */
 .lead {
-    font-size: var(--font-xl);
+    font-size: var(--font-heading-h3);
     color: var(--text-secondary);
     line-height: var(--line-height-reading);
     text-wrap: balance;
@@ -1432,7 +1439,7 @@ body > .container > footer .footer-links {
 
     /* Ordered Lists */
     ol {
-        margin: var(--space-lg) 0;
+        margin: var(--space-md) 0;
         padding-left: var(--space-lg);
 
         li {
@@ -1538,6 +1545,7 @@ body > .container > footer .footer-links {
         margin: var(--space-xl) 0;
         border-collapse: collapse;
         font-size: var(--font-base);
+        font-variant-numeric: tabular-nums;
 
         th {
             padding: var(--table-cell-padding);
@@ -1589,7 +1597,7 @@ body > .container > footer .footer-links {
                 top: 50%;
                 left: 50%;
                 transform: translate(-50%, -50%);
-                color: white;
+                color: var(--text-on-brand);
                 font-size: var(--font-checkbox-mark);
                 font-weight: var(--font-weight-bold);
                 line-height: var(--line-height-none);
@@ -1675,7 +1683,7 @@ body > .container > footer .footer-links {
     /* Footnote back-references - subtle return arrows */
     .footnote-backref {
         margin-left: var(--space-xs);
-        font-size: var(--font-base);
+        font-size: inherit;
         color: var(--text-meta);
         text-decoration: none;
     }
@@ -1805,6 +1813,7 @@ a.back-link:hover {
     margin-top: var(--space-lg);
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
     gap: var(--para-gap-long-form);
 }
 
@@ -1902,12 +1911,17 @@ picture.img-lg img {
 /* Floated avatar — used on /about for the inline portrait. */
 picture.headshot {
     display: block;
-    width: var(--avatar-size-lg);
-    height: var(--avatar-size-lg);
+    width: var(--image-size-lg);
+    height: var(--image-size-lg);
     float: right;
     margin-top: var(--float-cap-offset);
     margin-left: var(--space-lg);
-    margin-bottom: var(--space-sm);
+    margin-bottom: var(--space-xs);
+}
+
+/* Guarantee the second paragraph never hooks under the portrait's bottom corner. */
+picture.headshot + p + p {
+    clear: right;
 }
 
 picture.headshot img {
@@ -1918,11 +1932,12 @@ picture.headshot img {
     border-radius: var(--border-radius-interactive);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 640px) {
     picture.headshot {
         width: var(--avatar-size-lg-mobile);
         height: var(--avatar-size-lg-mobile);
         margin-left: var(--space-md);
+        margin-bottom: var(--space-xs);
     }
 }
 
@@ -1957,15 +1972,6 @@ picture.headshot img {
     }
 }
 
-/* Media page contact section - tighter grouping for multiple contact methods */
-#contact + .info-pair {
-    margin-bottom: var(--space-lg);
-
-    ~ .info-pair {
-        margin-bottom: var(--space-lg);
-    }
-}
-
 .info-label {
     font-weight: var(--font-weight-normal);
     color: var(--text-meta);
@@ -1976,6 +1982,7 @@ picture.headshot img {
     color: var(--brand-orange);
     text-decoration: none;
     font-size: var(--font-base);
+    overflow-wrap: break-word;
     transition: color var(--transition-fast);
 
     &:hover {
@@ -2056,47 +2063,54 @@ picture.headshot img {
 /* Dark mode token overrides */
 @media (prefers-color-scheme: dark) {
     html:not([data-theme="light"]) {
-        --font-weight-body: 300;
-        --para-gap-long-form: 1.375rem;
-        --shadow-content-light: 0 2px 4px rgba(0, 0, 0, 0.4);
+        --font-weight-body: var(--font-weight-body-dark);
+        --para-gap-long-form: var(--para-gap-long-form-dark);
+        --shadow-content-light: var(--shadow-content-dark);
     }
 }
 html[data-theme="dark"] {
-    --font-weight-body: 300;
-    --para-gap-long-form: 1.375rem;
-    --shadow-content-light: 0 2px 4px rgba(0, 0, 0, 0.4);
+    --font-weight-body: var(--font-weight-body-dark);
+    --para-gap-long-form: var(--para-gap-long-form-dark);
+    --shadow-content-light: var(--shadow-content-dark);
 }
 html[data-theme="light"] {
-    --font-weight-body: 300;
+    --font-weight-body: var(--font-weight-normal);
     --shadow-content-light: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
 
-/* Dark mode heading colors and weights */
+/* Dark mode smoothing & label weights */
 @media (prefers-color-scheme: dark) {
     html:not([data-theme="light"]) {
-        h2 { color: var(--text-heading-h2); }
-        h3 { color: var(--text-heading-h3); }
-        h4 { color: var(--text-heading-h4); }
-        h5, h6 { color: var(--text-heading-h5); }
+        body {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
 
         :is(.essay-body, .note-body, .page-body) :is(strong, b) {
             font-weight: var(--font-weight-semibold);
         }
 
         .essay-section-header,
-        .section-label-small {
+        .section-label-small,
+        .topics h4 {
             color: var(--text-subtle);
             font-weight: var(--font-weight-medium);
         }
     }
 }
 html[data-theme="dark"] {
+    body {
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+    }
+
     :is(.essay-body, .note-body, .page-body) :is(strong, b) {
         font-weight: var(--font-weight-semibold);
     }
 
     .essay-section-header,
-    .section-label-small {
+    .section-label-small,
+    .topics h4 {
         color: var(--text-subtle);
         font-weight: var(--font-weight-medium);
     }
@@ -2110,10 +2124,16 @@ html[data-theme="dark"] {
    ========================================================================== */
 
 @media print {
-    /* Hide non-content elements */
+    /* Hide non-content chrome and conversion/navigation UI */
     body::before, nav, footer, .topic-tags,
-    .skip-link {
+    .skip-link, .chat-header-trigger, .essay-signup,
+    .related-reading, .content-nav {
         display: none !important;
+    }
+
+    /* Preserve visible framing on card boxes when print strips backgrounds */
+    .bio-text {
+        border: var(--border-width) solid var(--border-color);
     }
 
     /* Reset colors for print */
@@ -2151,11 +2171,6 @@ html[data-theme="dark"] {
    Responsive video embeds (16:9 aspect ratio) and privacy-respecting
    preview thumbnails with play button overlay.
    ========================================================================== */
-
-/* Add extra spacing after "Recent speaking" heading */
-#recent-speaking {
-    margin-bottom: var(--space-lg);
-}
 
 /* Add spacing after YouTube embeds (standard iframe version) */
 div[style*="padding-bottom: 56.25%"] {
@@ -2239,11 +2254,21 @@ div[style*="padding-bottom: 56.25%"] + p strong,
    ========================================================================== */
 
 @media (max-width: 600px) {
-    html { font-size: 16px; }
-
-    .container { padding: calc(var(--container-mobile-h-padding) + var(--brand-bar-height)) var(--container-mobile-h-padding) 0; }
     /* Keep header row layout, just tighten nav gap */
-    nav { gap: var(--space-md); }
+    header nav { gap: var(--space-xs) var(--space-md); }
+
+    :is(.essay-body, .note-body) code {
+        white-space: normal;
+        overflow-wrap: break-word;
+    }
+
+    :is(.essay-body, .note-body) table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
     .email-form input[type="email"] {
         max-width: none;
         background: transparent;
@@ -2253,10 +2278,19 @@ div[style*="padding-bottom: 56.25%"] + p strong,
     }
 
     /* In the footer grid the input is a grid item, so drop the inline-form
-       tap-target offset that would otherwise pull it out of its row. */
+       tap-target offset that would otherwise pull it out of its row. Let the
+       link row span both columns so narrow phones keep all links on one line. */
+    body > .container > footer {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
     body > .container > footer .email-form input[type="email"] {
         padding-top: var(--space-xs);
         margin-top: 0;
+    }
+
+    body > .container > footer .footer-links {
+        grid-column: 1 / -1;
     }
 
     /* Section header spacing - match inter-item spacing */
@@ -2384,8 +2418,8 @@ div[style*="padding-bottom: 56.25%"] + p strong,
 /* Muted variant (newsletter signup) */
 .btn-ghost--muted {
     padding: var(--space-xs) var(--space-md);
-    font-family: inherit;
-    font-size: var(--font-xs);
+    font-family: var(--font-heading);
+    font-size: var(--font-sm);
     font-weight: var(--font-weight-medium);
     color: var(--text-meta);
     border-color: var(--text-meta);
@@ -2476,5 +2510,25 @@ div[style*="padding-bottom: 56.25%"] + p strong,
         min-width: var(--touch-target-min);
         width: 100%;
         transform: translateX(-50%);
+    }
+}
+
+/* ==========================================================================
+   Forced Colors (Windows High Contrast) Resilience
+   Keep solid-fill brand marks and filled CTAs visible when OS strips fills.
+   ========================================================================== */
+@media (forced-colors: active) {
+    .home-square,
+    :is(.essay-body, .note-body) > p:not(.aside):not(:has(~ :not(.aside, .footnotes)))::after {
+        background-color: CanvasText;
+        border: var(--border-width) solid CanvasText;
+    }
+
+    .section-label::before {
+        background-color: CanvasText;
+    }
+
+    .btn-primary {
+        border: var(--border-width) solid ButtonText;
     }
 }
