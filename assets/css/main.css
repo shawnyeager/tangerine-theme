@@ -527,9 +527,18 @@ p .action-link {
     margin-top: var(--space-xl);
 }
 
-/* Contact section spacing from intro text */
+/* Contact section: horizontal metadata strip on desktop, stacked on mobile */
 .contact-section {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--space-xl);
+    row-gap: var(--space-md);
     margin-top: var(--space-lg);
+}
+
+.contact-section .info-pair {
+    margin-bottom: 0;
+    min-width: 0;
 }
 
 /* ==========================================================================
@@ -2162,7 +2171,7 @@ html[data-theme="dark"] {
     h1, h2, h3 { page-break-after: avoid; }
     p, li { orphans: 2; widows: 2; }
     img { max-width: 100%; page-break-inside: avoid; }
-    pre, blockquote { page-break-inside: avoid; }
+    pre, blockquote, .contact-section { break-inside: avoid; page-break-inside: avoid; }
 }
 
 /* ==========================================================================
@@ -2325,6 +2334,9 @@ div[style*="padding-bottom: 56.25%"] + p strong,
         display: none;
     }
     .pagination { flex-direction: column; align-items: flex-start; }
+    .contact-section {
+        flex-direction: column;
+    }
     .info-pair code {
         white-space: pre-line;     /* Preserve newlines, wrap at spaces (fingerprints) */
         overflow-wrap: break-word; /* Break long words if needed (npubs, keys) */
