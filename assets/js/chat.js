@@ -10,7 +10,8 @@
  * closes chat via history.pushState/popstate.
  *
  * Accessibility: Modal dialog with focus trap, aria-modal, aria-live.
- * Replies render in full when they arrive. Reduced motion is handled in CSS.
+ * Replies stream incrementally over SSE when supported, with JSON fallback.
+ * Reduced motion is handled in CSS.
  *
  * Security: URLs are linkified using safe DOM methods (createElement),
  * not innerHTML with untrusted content. All user input rendered via
@@ -352,6 +353,7 @@ export function showChat() {
     else { el.textContent = text; }
     msgArea.appendChild(el);
     msgArea.scrollTop = msgArea.scrollHeight;
+    return el;
   }
 
   // --- Send message ---
@@ -373,12 +375,44 @@ export function showChat() {
     if (abortCtl) abortCtl.abort();
     abortCtl = new AbortController();
 
+    var bubble = null;
+    var rafId = null;
+
+    function renderBubble(content) {
+      if (!bubble) {
+        dots.remove();
+        bubble = addMsg('assistant', '');
+      }
+      bubble.textContent = '';
+      renderMarkdown(bubble, content);
+      msgArea.scrollTop = msgArea.scrollHeight;
+    }
+
+    function finishReply(reply, limitReached, remaining) {
+      if (dismissed) return;
+      if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+      var finalReply = reply || 'The advisor sent an empty reply. ' + retryHint();
+      renderBubble(finalReply);
+      chatHistory.push({ role: 'user', content: text });
+      chatHistory.push({ role: 'assistant', content: finalReply });
+      if (limitReached) {
+        // Remaining is only present after a real turn. Already-limited
+        // responses include the CTA in `response` and must not duplicate it.
+        endSession(typeof remaining === 'number');
+      }
+      busy = false;
+      overlay.removeAttribute('aria-busy');
+    }
+
     fetch('/api/chat', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'text/event-stream, application/json',
+      },
       credentials: 'same-origin',
       signal: abortCtl.signal,
-      body: JSON.stringify({ message: text, history: priorHistory }),
+      body: JSON.stringify({ message: text, history: priorHistory, stream: true }),
     })
       .then(function(res) {
         if (!res.ok) {
@@ -386,26 +420,90 @@ export function showChat() {
           err.status = res.status;
           throw err;
         }
-        return res.json();
-      })
-      .then(function(data) {
-        if (dismissed) return;
-        dots.remove();
-        var reply = data.response || 'The advisor sent an empty reply. ' + retryHint();
-        addMsg('assistant', reply);
-        chatHistory.push({ role: 'user', content: text });
-        chatHistory.push({ role: 'assistant', content: reply });
-        if (data.done) {
-          // Remaining is only present after a real turn. Already-limited
-          // responses include the CTA in `response` and must not duplicate it.
-          endSession(typeof data.remaining === 'number');
+        var contentType = res.headers.get('content-type') || '';
+        if (contentType.indexOf('text/event-stream') === -1 || !res.body || !res.body.getReader) {
+          return res.json().then(function(data) {
+            finishReply(data.response, Boolean(data.done), data.remaining);
+          });
         }
-        busy = false;
-        overlay.removeAttribute('aria-busy');
+
+        var reader = res.body.getReader();
+        var decoder = new TextDecoder();
+        var sseBuf = '';
+        var accumulated = '';
+        var completed = false;
+        var finalMeta = { remaining: undefined, limitReached: false };
+
+        function scheduleRender() {
+          if (rafId || dismissed) return;
+          rafId = requestAnimationFrame(function() {
+            rafId = null;
+            if (!dismissed) renderBubble(accumulated);
+          });
+        }
+
+        function processBlock(block) {
+          var lines = block.split('\n');
+          for (var i = 0; i < lines.length; i++) {
+            var line = lines[i];
+            if (line.indexOf('data:') !== 0) continue;
+            var payload = line.slice(5).trim();
+            if (!payload) continue;
+            var ev;
+            try { ev = JSON.parse(payload); } catch (_e) { continue; }
+            if (ev.error) {
+              var streamErr = new Error(String(ev.error));
+              streamErr.status = 502;
+              throw streamErr;
+            }
+            if (typeof ev.delta === 'string' && ev.delta.length > 0) {
+              accumulated += ev.delta;
+              scheduleRender();
+            }
+            if (ev.done) {
+              completed = true;
+              if (typeof ev.response === 'string' && ev.response.trim()) {
+                accumulated = ev.response;
+              }
+              finalMeta.remaining = ev.remaining;
+              finalMeta.limitReached = Boolean(ev.limitReached);
+            }
+          }
+        }
+
+        function pump() {
+          return reader.read().then(function(chunk) {
+            if (dismissed) {
+              reader.cancel().catch(function() {});
+              return;
+            }
+            if (chunk.value) {
+              sseBuf += decoder.decode(chunk.value, { stream: !chunk.done });
+            }
+            var sep;
+            while ((sep = sseBuf.indexOf('\n\n')) !== -1) {
+              var block = sseBuf.slice(0, sep);
+              sseBuf = sseBuf.slice(sep + 2);
+              processBlock(block);
+            }
+            if (!chunk.done) return pump();
+            if (sseBuf.trim()) processBlock(sseBuf);
+            if (!completed && !accumulated.trim()) {
+              var emptyErr = new Error('502');
+              emptyErr.status = 502;
+              throw emptyErr;
+            }
+            finishReply(accumulated, finalMeta.limitReached, finalMeta.remaining);
+          });
+        }
+
+        return pump();
       })
       .catch(function(err) {
         if (dismissed || (err && err.name === 'AbortError')) return;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
         dots.remove();
+        if (bubble && !bubble.textContent.trim()) bubble.remove();
         addMsg('assistant', errorCopy(err && err.status));
         inputEl.value = text;
         if (sendBtn) sendBtn.disabled = false;
