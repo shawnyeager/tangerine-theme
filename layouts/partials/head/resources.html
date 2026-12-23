@@ -8,7 +8,7 @@ Context Expected:
 
 Feature CSS:
 - All feature files bundled globally: _keyboard-help (? modal), _block-easter-egg
-  ("block" anywhere), _reading-progress, _chat (header trigger), _v4v (payment
+  ("block" anywhere), _reading-progress, _v4v (payment
   page), _consulting (work-with-me page)
 */}}
 
@@ -23,10 +23,13 @@ Feature CSS:
 {{- if and $tokens $main -}}
   {{- $sources := slice $tokens $main -}}
   {{/* Feature CSS: keyboard-help (? modal), block easter egg ("block" anywhere),
-       reading progress, chat (header trigger), V4V payment page (.com only),
+       reading progress, V4V payment page (.com only),
        consulting page (work-with-me), editorial index list */}}
-  {{- range slice "_keyboard-help" "_block-easter-egg" "_reading-progress" "_chat" "_v4v" "_consulting" "_index-list" -}}
+  {{- range slice "_keyboard-help" "_block-easter-egg" "_reading-progress" "_v4v" "_consulting" "_index-list" -}}
     {{- with resources.Get (printf "css/%s.css" .) }}{{ $sources = $sources | append . }}{{ end -}}
+  {{- end -}}
+  {{- if .Site.Params.big_type -}}
+    {{- with resources.Get "css/_big-type.css" }}{{ $sources = $sources | append . }}{{ end -}}
   {{- end -}}
   {{- $combined := $sources | resources.Concat "css/bundle.css" -}}
   {{- $cssFingerprinted := $combined | resources.Minify | resources.Fingerprint -}}

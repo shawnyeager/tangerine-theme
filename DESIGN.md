@@ -207,11 +207,11 @@ Underline-only (no box): `border-bottom` hairline, padding 8px 0, body font at t
 ### Prose Inline Links
 Body links in essays, notes, pages, and intros inherit the surrounding text color. At rest they carry a hairline underline of that same ink (`--underline-thickness-hairline`, `--underline-color-prose`: `currentColor` at 50% in light and 40% in dark). The line is findable on a scan and recedes during reading because it matches the letters, not because it is a third grey. Hover shifts the text and underline to Trust Revolution Orange. Never orange at rest in prose. Footnote and aside links use the same hairline so the reading column has one underline voice.
 
-### Overlay scrim
-`--overlay-scrim` is the dim behind modal dialogs (chat, keyboard help). It is tinted from `--text-primary` in light and `--background-body` in dark. Never a raw black overlay.
+### Browser surfaces, print and forced colors
+Text selection is `--brand-orange` at 18% under primary text, and the caret in every field is `--brand-orange`; both live in `main.css`, so sites never restyle them. Print drops the header, signup, footer and link rows, and big-type titles start at the top of the sheet. In forced-colors mode the square, end mark and buttons keep a visible edge. Layouts hold with the browser's text size doubled: the Subscribe button drops under the field, the payment amounts stack in one column, and the home title shrinks to keep the name on whole words.
 
-### Chat overlay
-A task dialog, not a terminal. Satoshi header, Inter conversation, hairline chrome, `--overlay-scrim` backdrop. Opens from the header trigger or typing `chat`. Esc, the close control, backdrop click, and the back button dismiss it. Replies stream incrementally over SSE when supported, with JSON fallback. Session-limit and error states stay inside the dialog. The header trigger's icon is `--chat-icon-size`; on mobile its padding is derived from that and `--touch-target-min` so the tap area is 48px.
+### Overlay scrim
+`--overlay-scrim` is the dim behind modal dialogs (keyboard help). It is tinted from `--text-primary` in light and `--background-body` in dark. Never a raw black overlay.
 
 ### Section Label & Contact Section
 Utility and hub pages (such as About, Contact, Media, and Work With Me) divide major blocks with `{{< section-label "..." >}}` (an uppercase Satoshi label preceded by a short Trust Revolution Orange bar). Direct contact channels always sit inside `.contact-section`, which renders `.info-pair` items as a single wrapping horizontal strip on desktop (`column-gap: var(--space-xl)`, `row-gap: var(--space-md)`) and a clean vertical stack on mobile (`<=600px`). Never fork `.contact-section` into page-specific variants.
@@ -221,6 +221,9 @@ Unbulleted, hairline-ruled list (`{{< index-list >}}` + `{{< index-item title=".
 
 ### List item meta
 `partials/item-meta.html` renders the date + type line ("Oct 2026 · ESSAY") for every dated list: the writing stream, topic pages, and Keep reading. Pass the host list's class prefix (`writing-item`, `related-item`); both prefixes share one rule set. `content-card.html` takes `(dict "page" . "meta" false)` where a list should stay undated.
+
+### Big type (opt-in: `big_type = true`)
+Pages open on a large black-weight Satoshi title (`partials/opening.html`), left-aligned to the page gutter, with an optional line under it. Pages differ only in type size (`--font-opening-xl` to `-sm`). Reading text keeps its column, except an intro above a full-width list, which starts on the same edge as the title and the list; lists marked `.wide` run full width, title left and description right, separated by solid rules. The signup button and the home square use `--brand-orange-solid`. No ornament: hierarchy comes from the type alone. Vertical rhythm: titles start at the same height on every page (sized by width, never by screen height); titles use `--line-height-opening` (1.1) because a Satoshi g over an h or i collides below 1.01, and `--opening-trim` takes the extra leading back out above and below; caption at least 16px under the title, growing with the title so it clears descenders; 48px between sections; 24px from a label to its content; 64px above the footer rule, or 32px when the page closes on a link row. Supporting sizes by role: list titles and the footer signup share `--font-title-list`; in-page signups and section headings `--font-title-featured`; the header is only the home square and the menu, square on the left edge and menu ending on the right edge, set in `--font-header` (17px on phones, 20px on desktop); footer links use `--font-menu`; reading text and quotes 18px; section labels, descriptions and buttons 16px; dates, roles and field labels 14px, the smallest size used. Shared values: `--page-start` (where every title begins), `--email-field-width` (the field, and the footer links under it), `--line-height-lead` (intro and latest-essay text). File: `_big-type.css`.
 
 ## 6. Do's and Don'ts (universal)
 

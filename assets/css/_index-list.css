@@ -85,8 +85,9 @@
     font-variant-numeric: tabular-nums;
 }
 
+/* Moves to the next line whole; breaks inside only when wider than the page */
 .index-meta-tail {
-    white-space: nowrap;
+    display: inline-block;
 }
 
 @media (forced-colors: active) {

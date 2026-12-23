@@ -16,7 +16,11 @@ H1 is sr-only (e.g. /about/), where a generic one-word title wastes the page's
 strongest heading.
 */}}
 {{ $h1 := .Params.seo_h1 | default .Title }}
-{{ if and (or (eq .Type "essays") (eq .Type "notes")) (ne .Kind "section") }}
+{{ if .Site.Params.big_type }}
+    {{/* Big type: every page opens the same way. seo_h1 stays the
+         real h1 for search and screen readers; the short title is what's seen. */}}
+    {{- partial "opening.html" (dict "page" . "h1" .Params.seo_h1 "size" "md") -}}
+{{ else if and (or (eq .Type "essays") (eq .Type "notes")) (ne .Kind "section") }}
     {{/* Individual content pages (essays or notes) */}}
     <h1 class="page-title">{{ $h1 }}</h1>
 {{ else if .Params.show_title }}

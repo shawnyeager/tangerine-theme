@@ -4,6 +4,8 @@ Purpose: Date + type line for a piece in a list ("Oct 2026 · ESSAY")
 One markup for every listing that dates its items: the /writing/ stream,
 topic pages, and Keep reading. Month + year, then the singular type.
 
+A page with no date (a topic in the /topics/ index) gets no line.
+
 Parameters (dict):
   page   (page, required): the essay or note
   prefix (string, required): class prefix of the host list, e.g.
@@ -16,5 +18,7 @@ Usage:
 */}}
 {{- $prefix := .prefix -}}
 {{- with .page -}}
+{{- if not .Date.IsZero -}}
 <span class="{{ $prefix }}-meta"><time datetime="{{ .Date.Format "2006-01-02" }}" class="{{ $prefix }}-date">{{ .Date.Format "Jan 2006" }}</time><span class="page-meta-separator" aria-hidden="true">·</span><span class="{{ $prefix }}-type">{{ .Type | singularize }}</span></span>
+{{- end -}}
 {{- end -}}

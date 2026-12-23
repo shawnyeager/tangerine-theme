@@ -21,6 +21,7 @@
 {{ $apiBase := .Site.Params.v4v_api_base | default "" }}
 
 <article class="v4v-page">
+  {{ if .Site.Params.big_type }}{{ partial "opening.html" (dict "page" . "title" (.Params.content_title | default .Params.essay_title | default .Title) "size" "md") }}{{ end }}
   <div class="v4v-content">
     <p class="v4v-intro">
       {{ if $hasContent }}Found value? Give value back—or <a href="#" id="share-essay">share it</a>.{{ else }}Found value? Give value back.{{ end }}
@@ -48,13 +49,13 @@
           />
           <button id="generate-custom" class="btn-ghost custom-amount-btn" type="button" aria-label="Generate invoice for custom amount">Pay</button>
         </div>
-        <p id="validation-error" class="validation-error hidden"></p>
+        <p id="validation-error" class="validation-error hidden" role="alert"></p>
       </div>
     </div>
 
     <!-- Error Display (card style matching QR display) -->
     <div id="error-display" class="error-display hidden">
-      <p id="error-message" class="error-message"></p>
+      <p id="error-message" class="error-message" role="alert"></p>
       <button id="error-dismiss-btn" class="btn-ghost error-dismiss-btn" type="button">Try again</button>
     </div>
 
@@ -71,13 +72,13 @@
         <p class="qr-amount">
           <span id="selected-amount" class="qr-amount-value"></span> sats
         </p>
-        <p id="polling-status" class="polling-status">Waiting for payment...</p>
+        <p id="polling-status" class="polling-status" role="status">Waiting for payment...</p>
         <button id="cancel-btn" class="btn-ghost qr-cancel-btn" type="button" aria-label="Cancel and return to amount selection">Cancel</button>
       </div>
     </div>
 
     <!-- Payment Status (hidden by default) -->
-    <div id="payment-status" class="payment-status hidden">
+    <div id="payment-status" class="payment-status hidden" role="status">
       <svg class="payment-checkmark" viewBox="0 0 24 24" aria-hidden="true">
         <path d="M4 12.5 L9.5 18 L20 6"/>
       </svg>
@@ -103,11 +104,20 @@
 </article>
 
 <script type="module">
-let QRCode;
-try {
-  ({ default: QRCode } = await import('https://esm.sh/qrcode@1.5.3'));
-} catch (e) {
-  console.error('QR library failed to load:', e);
+// Loads alongside the page, so a slow CDN never holds up the buttons. No library: copy the invoice instead.
+const QR_LOAD_TIMEOUT_MS = 5000;
+const qrLibrary = import('https://esm.sh/qrcode@1.5.3')
+  .then((mod) => mod.default)
+  .catch((e) => {
+    console.error('QR library failed to load:', e);
+    return null;
+  });
+
+function getQRLibrary() {
+  return Promise.race([
+    qrLibrary,
+    new Promise((resolve) => setTimeout(() => resolve(null), QR_LOAD_TIMEOUT_MS)),
+  ]);
 }
 
 // Configuration
@@ -166,7 +176,11 @@ function loadPaymentState() {
 }
 
 function clearPaymentState() {
-  sessionStorage.removeItem(STORAGE_KEY);
+  try {
+    sessionStorage.removeItem(STORAGE_KEY);
+  } catch (e) {
+    // Storage unavailable: nothing was saved
+  }
 }
 
 // DOM elements
@@ -189,7 +203,48 @@ const elements = {
   errorMessage: document.getElementById('error-message'),
   errorDismissBtn: document.getElementById('error-dismiss-btn'),
   shareBtn: document.getElementById('share-essay'),
+  pollingStatus: document.getElementById('polling-status'),
 };
+
+const POLLING_MESSAGES = {
+  waiting: 'Waiting for payment...',
+  retrying: 'Can’t check the payment right now. Still trying...',
+  stopped: 'No longer checking. A payment you already sent still goes through.',
+};
+
+const FEEDBACK_MS = 2000;
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch (err) {
+    // Blocked, or not https: fall back to a selection copy
+  }
+  const area = document.createElement('textarea');
+  area.value = text;
+  area.setAttribute('readonly', '');
+  area.className = 'sr-only';
+  document.body.appendChild(area);
+  area.select();
+  let copied = false;
+  try {
+    copied = document.execCommand('copy');
+  } catch (err) {
+    console.error('Copy failed:', err);
+  }
+  area.remove();
+  return copied;
+}
+
+async function copyWithFeedback(button, text) {
+  button.dataset.label ||= button.textContent;
+  button.textContent = (await copyText(text)) ? 'copied' : 'copy failed';
+  clearTimeout(button.feedbackTimer);
+  button.feedbackTimer = setTimeout(() => {
+    button.textContent = button.dataset.label;
+  }, FEEDBACK_MS);
+}
 
 // Share essay URL (Web Share API with clipboard fallback)
 // Always share to primary domain (shawnyeager.com)
@@ -201,14 +256,14 @@ if (elements.shareBtn && contentSlug) {
   elements.shareBtn.addEventListener('click', async (e) => {
     e.preventDefault();
     if (navigator.share) {
-      // Mobile/native share sheet
-      await navigator.share({ title: contentTitle, url: contentUrl });
-    } else {
-      // Fallback: copy URL to clipboard with visual feedback
-      await navigator.clipboard.writeText(contentUrl);
-      elements.shareBtn.textContent = 'copied';
-      setTimeout(() => elements.shareBtn.textContent = 'share it', 2000);
+      try {
+        await navigator.share({ title: contentTitle, url: contentUrl });
+        return;
+      } catch (err) {
+        if (err.name === 'AbortError') return;  // reader closed the share sheet
+      }
     }
+    await copyWithFeedback(elements.shareBtn, contentUrl);
   });
 }
 
@@ -339,11 +394,9 @@ function handleGenerationError() {
 async function renderQRCode(invoice) {
   while (elements.qrCode.firstChild) elements.qrCode.removeChild(elements.qrCode.firstChild);
 
+  const QRCode = await getQRLibrary();
   if (!QRCode) {
-    var fallback = document.createElement('p');
-    fallback.className = 'qr-loading';
-    fallback.textContent = 'Copy the invoice below to pay:';
-    elements.qrCode.appendChild(fallback);
+    showQRFallback();
     return;
   }
 
@@ -353,12 +406,26 @@ async function renderQRCode(invoice) {
   // Read size from CSS token for single source of truth
   const qrSize = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--qr-size')) || 250;
 
-  await QRCode.toCanvas(canvas, invoice.toUpperCase(), {
-    width: qrSize,
-    margin: 2,
-    color: { dark: '#000000', light: '#FFFFFF' },
-    errorCorrectionLevel: 'M'
-  });
+  try {
+    await QRCode.toCanvas(canvas, invoice.toUpperCase(), {
+      width: qrSize,
+      margin: 2,
+      color: { dark: '#000000', light: '#FFFFFF' },
+      errorCorrectionLevel: 'M'
+    });
+  } catch (error) {
+    console.error('QR generation failed:', error);
+    canvas.remove();
+    showQRFallback();
+  }
+}
+
+// The invoice is still payable without a code to scan
+function showQRFallback() {
+  const fallback = document.createElement('p');
+  fallback.className = 'qr-loading';
+  fallback.textContent = 'Copy the invoice below to pay:';
+  elements.qrCode.appendChild(fallback);
 }
 
 function displayQRSuccess(sats, invoice) {
@@ -385,15 +452,7 @@ async function showQR(sats) {
   state.currentInvoice = result.invoice;
   state.paymentHash = result.paymentHash;
 
-  try {
-    await renderQRCode(result.invoice);
-  } catch (error) {
-    console.error('QR generation failed:', error);
-    elements.qrCode.innerHTML = '<p class="qr-loading">QR code generation failed</p>';
-    handleGenerationError();
-    return;
-  }
-
+  await renderQRCode(result.invoice);
   displayQRSuccess(sats, result.invoice);
 }
 
@@ -410,6 +469,8 @@ function startPaymentPolling() {
     return;
   }
 
+  elements.pollingStatus.textContent = POLLING_MESSAGES.waiting;
+
   // Persist state for mobile app switching
   savePaymentState();
 
@@ -417,6 +478,7 @@ function startPaymentPolling() {
     // Stop polling after timeout
     if (Date.now() - state.startTime > config.pollTimeout) {
       stopPaymentPolling();
+      elements.pollingStatus.textContent = POLLING_MESSAGES.stopped;
       return;
     }
 
@@ -425,8 +487,12 @@ function startPaymentPolling() {
       if (state.paymentHash) params.set('hash', state.paymentHash);
       if (state.currentInvoice) params.set('invoice', state.currentInvoice);
       const response = await fetch(`${config.invoiceStatusEndpoint}?${params.toString()}`);
+      if (!response.ok) throw new Error(`Status check failed: ${response.status}`);
       const data = await response.json();
 
+      if (state.pollFailures >= config.maxPollFailures) {
+        elements.pollingStatus.textContent = POLLING_MESSAGES.waiting;
+      }
       state.pollFailures = 0; // Reset on successful response
       if (data.paid) {
         stopPaymentPolling();
@@ -436,8 +502,8 @@ function startPaymentPolling() {
       console.error('Payment status check failed:', error);
       state.pollFailures++;
       if (state.pollFailures >= config.maxPollFailures) {
-        showError('Payment check failed. Retrying...');
-        state.pollFailures = 0;
+        // Keep the invoice on screen: it can still be paid
+        elements.pollingStatus.textContent = POLLING_MESSAGES.retrying;
       }
     }
   }, config.pollInterval);
@@ -566,16 +632,7 @@ function removeSuggestedHighlight() {
 }
 
 elements.copyBtns.forEach(btn => {
-  btn.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(state.currentInvoice);
-      const originalText = btn.textContent;
-      btn.textContent = 'copied';
-      setTimeout(() => btn.textContent = originalText, 2000);
-    } catch (err) {
-      console.error('Copy failed:', err);
-    }
-  });
+  btn.addEventListener('click', () => copyWithFeedback(btn, state.currentInvoice));
 });
 
 elements.cancelBtn.addEventListener('click', () => {
@@ -647,7 +704,7 @@ document.addEventListener('visibilitychange', () => {
   // Not paid yet - restore full UI and resume polling
   elements.amountDisplay.textContent = saved.selectedAmount.toLocaleString();
   elements.qrLink.href = `lightning:${saved.currentInvoice}`;
-  elements.qrCode.innerHTML = '<p class="qr-loading polling">Waiting for payment...</p>';
+  await renderQRCode(saved.currentInvoice);
   elements.qrDetails.classList.remove('qr-details--pending');
   startPaymentPolling();
 })();

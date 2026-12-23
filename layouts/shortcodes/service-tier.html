@@ -23,10 +23,12 @@ Three months to build your sales motion from scratch.
 {{- $name := .Get "name" -}}
 {{- $price := .Get "price" -}}
 {{- $fit := .Get "fit" -}}
+{{- if and site.Params.big_type $fit }}{{ $fit = replace $fit "'" "’" }}{{ end -}}
 {{- $id := .Get "id" | default ($name | urlize) -}}
 {{- $inner := .Inner | strings.TrimSpace -}}
 {{- $parts := split $inner "\n\n" -}}
 {{- $summary := index $parts 0 -}}
+{{- if site.Params.big_type }}{{ $summary = replace $summary "'" "’" }}{{ end -}}
 {{- $details := delimit (after 1 $parts) "\n\n" -}}
 
 <details class="service-tier" id="{{ $id }}">

@@ -11,20 +11,22 @@ Editorial index matching /writing/ — type label, title, description.
     {{ end }}
 
     {{/* Page title */}}
-    <h1 class="page-title">{{ .Title }}</h1>
+    {{ if .Site.Params.big_type }}
+    {{- partial "opening.html" (dict "page" . "size" "lg") }}
+    {{ else }}<h1 class="page-title">{{ .Title }}</h1>{{ end }}
 
     {{/* Render intro/body content from _index.md when present (for topic hubs etc.) */}}
     {{ with .Content }}
     <div class="page-intro">{{ . | safeHTML }}</div>
     {{ end }}
 
-    <section class="writing-stream">
+    <section class="writing-stream wide">
         {{ range $pages }}
         <article class="writing-item">
             <a href="{{ .RelPermalink }}">
                 {{- partial "item-meta.html" (dict "page" . "prefix" "writing-item") }}
-                <span class="writing-item-title">{{ .Title }}</span>
-                {{ with .Params.description }}<span class="writing-item-desc">{{ . }}</span>{{ end }}
+                <span class="writing-item-title">{{ if site.Params.big_type }}{{ replace .Title "'" "’" }}{{ else }}{{ .Title }}{{ end }}</span>
+                {{ with .Params.description }}<span class="writing-item-desc">{{ if site.Params.big_type }}{{ replace . "'" "’" }}{{ else }}{{ . }}{{ end }}</span>{{ end }}
             </a>
         </article>
         {{ end }}

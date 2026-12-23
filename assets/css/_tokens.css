@@ -123,7 +123,6 @@
     /* Typography - Dual font system */
     --font-heading: 'Satoshi', 'Satoshi Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-body: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-system: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-monospace: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
     --line-height-body: 1.55;
     --line-height-title: 1.15;    /* Tight line-height for large display titles */
@@ -159,7 +158,6 @@
     --space-xl: 2rem;            /* 32px - Section breaks (page titles, content footers, back links) */
     --space-2xl: 3rem;           /* 48px - Major separations (header-main, main-footer, homepage sections) */
     --space-3xl: 4rem;           /* 64px - Page header element stacks */
-    --container-mobile-h-padding: 1.25rem;  /* Legacy mobile floor token */
     --container-h-padding: clamp(1.25rem, 0.535rem + 3.05vw, 2rem);  /* Fluid container gutters: 20px -> 32px */
     --header-margin-bottom: clamp(2rem, 1.15rem + 3.6vw, 3rem);      /* Fluid header bottom gap: 32px -> 48px */
     --heading-section-gap: clamp(2rem, 1.75rem + 0.8vw, 2.5rem);     /* Generous top margin for prose h2 */
@@ -190,6 +188,7 @@
     --border-width-emphasis: 2px;
 
     /* Z-index Scale */
+    --z-header: 10;
     --z-brand-bar: 9999;
     --z-skip-link: 10000;
     --z-modal: 10001;
@@ -245,8 +244,6 @@
     --font-2xl: 1.777rem;
 
     /* Custom Typography Sizes (preserved for compatibility) */
-    --font-custom-56: 3.5rem;
-    --font-custom-40: 2.5rem;
     --font-custom-32: 2rem;
     --font-custom-24: 1.5rem;
 
@@ -258,7 +255,6 @@
     --font-heading-h3: clamp(1.125rem, 1.04rem + 0.35vw, 1.3125rem);
     --font-heading-h4: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
     --font-prose: clamp(1rem, 0.96rem + 0.16vw, 1.0625rem);
-    --font-intro: clamp(1rem, 0.92rem + 0.35vw, 1.125rem);
     --font-nav: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
 
     /* Border Width */
@@ -271,7 +267,6 @@
     /* Content Element Sizing */
     --avatar-size-xs: 3rem;         /* 48px inline mobile testimonial avatar */
     --avatar-size-sm: 7.5rem;       /* 120px desktop testimonial avatar */
-    --avatar-size-lg: 16.25rem;     /* 260px legacy large avatar */
     --avatar-size-lg-mobile: clamp(8.5rem, 36vw, 10rem); /* 136px -> 160px mobile floated headshot */
     --skip-link-max-width: 260px;   /* Fixed — accessibility, not content */
     --image-size-lg: 12.5rem;       /* 200px at 16px root */
@@ -289,13 +284,35 @@
     --block-face-top: color-mix(in srgb, var(--brand-orange), black 20%);
     --block-face-left: color-mix(in srgb, var(--brand-orange), black 35%);
 
+    /* Big type (opt-in: params.big_type): opening titles and the solid button.
+       --brand-orange-solid is brighter than --brand-orange because it only
+       fills shapes, never small text; it is the same in both modes. */
+    --brand-orange-solid: #ff5126;
+    --text-on-orange-solid: #1a1a1a;
+    --page-start: clamp(7rem, 6.75rem + 3vw, 10rem);  /* titles start here on every page */
+    --email-field-width: 20rem;
+    --line-height-lead: 1.4;  /* intro and latest-essay text in the heading font */
+    --font-opening-xl: clamp(3.25rem, 1.2rem + 9vw, 9rem);
+    --font-opening-lg: clamp(2.5rem, 1.3rem + 5vw, 6rem);
+    --font-opening-md: clamp(2.25rem, 1.3rem + 3.8vw, 4.75rem);
+    /* Big type supporting sizes: list titles, line under a title, header, footer links */
+    --font-title-list: clamp(1.5rem, 1rem + 1.9vw, 2.625rem);
+    --font-caption: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+    --font-header: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);  /* 17px phone -> 20px desktop */
+    --font-menu: clamp(0.9375rem, 0.86rem + 0.3vw, 1.125rem);
+    --font-weight-black: 900;
+    --line-height-opening: 1.1;    /* Satoshi g over h or i needs 1.01; below that wrapped titles collide */
+    --opening-trim: -0.075em;      /* Pulls in the extra leading so spacing around a title stays optical */
+    --letter-spacing-opening: -0.045em;
+    --page-max-width: 100rem;  /* big-type frame stops growing here and centres */
+    --page-gutter: clamp(1.25rem, 0.5rem + 2.6vw, 3.5rem);
+
     /* Component-specific tokens */
     --home-square-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); /* Fluid 20px -> 24px */
     --home-square-border-width: 3px;
     --focus-ring-width: 2px;
     --focus-ring-offset: 2px;
     --touch-target-min: 48px;
-    --chat-icon-size: 1.125rem;  /* 18px header chat icon; its mobile padding is derived from this */
     --dinkus-dot-size: 4px;
     /* End mark: the home square, shrunk to x-height and set after the last
        word of an essay or note. em-based so it tracks the body text size. */

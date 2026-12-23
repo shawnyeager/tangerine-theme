@@ -188,7 +188,12 @@
     // Keyboard shortcut handler
     document.addEventListener('keydown', function(e) {
         // Don't trigger if user is typing in an input field
-        if (e.target.matches('input, textarea, [contenteditable]')) {
+        if (e.target instanceof Element && e.target.matches('input, textarea, select, [contenteditable]')) {
+            return;
+        }
+
+        // Leave browser shortcuts (Cmd+A, Cmd+D, Ctrl+K) and text composition alone
+        if (e.metaKey || e.ctrlKey || e.altKey || e.isComposing) {
             return;
         }
 
@@ -210,8 +215,10 @@
             return;
         }
 
-        // Don't process other shortcuts while modal is open
+        // Don't process other shortcuts while modal is open. Nothing in it takes
+        // focus, so Tab would land on the page behind.
         if (isHelpModalOpen()) {
+            if (e.key === 'Tab') e.preventDefault();
             return;
         }
 
@@ -231,13 +238,6 @@
         // Check for 'block' easter egg (lazy-loaded)
         if (keySequence.endsWith('block') && window.__mempoolJS) {
             import(window.__mempoolJS).then(m => m.showMempoolBlock());
-            keySequence = '';
-            return;
-        }
-
-        // Check for 'chat' keyword trigger (lazy-loaded)
-        if (keySequence.endsWith('chat') && window.__chatJS) {
-            import(window.__chatJS).then(m => setTimeout(() => m.showChat(), 150));
             keySequence = '';
             return;
         }

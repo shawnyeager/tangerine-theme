@@ -23,6 +23,7 @@ Important Notes:
 
 {{- $url := .url -}}
 {{- $text := .text -}}
+{{- if site.Params.big_type }}{{ $text = replace $text "'" "’" }}{{ end -}}
 {{- $icon := .icon | default "arrow" -}}
 {{- $direction := .direction | default "forward" -}}
 {{- $class := partial "functions/build-link-class.html" (dict "base" "action-link" "class" .class "event" .event) -}}
