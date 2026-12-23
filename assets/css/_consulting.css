@@ -65,7 +65,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    border-top: var(--border-subtle);
+    border-top: var(--border-width) solid var(--border-color);
 }
 
 .service-tier__anchor {
@@ -138,7 +138,7 @@
     font-style: italic;
     margin: var(--space-lg) 0 0 0;
     padding: var(--space-md) var(--space-lg) var(--space-lg) var(--space-lg);
-    border-top: var(--border-subtle);
+    border-top: var(--border-width) solid var(--border-color);
     text-wrap: balance;
 }
 
@@ -174,16 +174,16 @@
 
     .service-tier__price {
         font-size: var(--font-base);
-        padding: var(--space-sm) var(--space-md) 0 var(--space-md);
+        padding: var(--space-sm) var(--space-lg) 0;
     }
 
     .service-tier__details {
-        padding: 0 var(--space-md);
+        padding: 0 var(--space-lg);
         font-size: var(--font-sm);
     }
 
     .service-tier__fit {
-        padding: var(--space-sm) var(--space-md) var(--space-md) var(--space-md);
+        padding: var(--space-sm) var(--space-lg) var(--space-md);
     }
 }
 
