@@ -83,7 +83,7 @@ export function checkTapTargets(css) {
   if (!buttonHit || !setsTouch(buttonHit.body, 'height')) {
     errors.push(
       '.email-form button::after must set height: var(--touch-target-min), in the same rule as ' +
-      '.content-nav a::after and .topic-tags a::after. ' +
+      '.content-nav a::after. ' +
       '195c5c1 uses that pseudo-element so Subscribe stays compact. ' +
       'Do not switch the button back to min-height: var(--touch-target-min).',
     );

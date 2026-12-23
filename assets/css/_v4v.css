@@ -133,7 +133,7 @@
 
     &::placeholder {
         color: var(--text-meta);
-        opacity: var(--opacity-subtle);
+        opacity: 1;
     }
 
     &:disabled {

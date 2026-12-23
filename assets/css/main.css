@@ -734,7 +734,7 @@ body > .container > footer .footer-links {
 
 .email-form input[type="email"]::placeholder {
     color: var(--text-meta);
-    opacity: var(--opacity-subtle);
+    opacity: 1;  /* browsers and any fade take it below 4.5:1 */
 }
 
 /* Email form button — orange accent, prominent hover */
@@ -2340,13 +2340,11 @@ div[style*="padding-bottom: 56.25%"] + p strong,
    ========================================================================== */
 @media (max-width: 600px) {
     .content-nav a,
-    .topic-tags a,
     .email-form button {
         position: relative;
     }
 
     .content-nav a::after,
-    .topic-tags a::after,
     .email-form button::after {
         content: '';
         position: absolute;
@@ -2359,6 +2357,23 @@ div[style*="padding-bottom: 56.25%"] + p strong,
 
     .email-form button {
         align-self: center;
+    }
+
+    /* Small tags. Each hit area reaches halfway to the next row, so rows never overlap. */
+    .topic-tags {
+        gap: var(--space-sm) var(--space-xs);
+    }
+
+    .topic-tags a {
+        position: relative;
+        padding: var(--space-2xs) var(--space-xs);
+        line-height: var(--line-height-heading);
+    }
+
+    .topic-tags a::after {
+        content: '';
+        position: absolute;
+        inset: calc(var(--space-sm) / -2) calc(var(--space-xs) / -2);
     }
 
     .writing-topics {

@@ -280,6 +280,7 @@
 
 .has-big-type :is(.testimonial__quote, .index-title, .info-value) { font-size: var(--font-reading); }
 .has-big-type :is(.testimonial__name, .index-meta, .topic-tags a, .writing-topics a, .service-tier__summary, .service-tier__details) { font-size: var(--font-base); }
+@media (max-width: 600px) { .has-big-type .topic-tags a { font-size: var(--font-sm); } }
 .has-big-type .service-tier__name { font-size: var(--font-lg); }
 .has-big-type .bio-text,
 .has-big-type .page-body > .action-link,
@@ -380,7 +381,28 @@
    -------------------------------------------------- */
 
 @media (max-width: 900px) {
-    .home-intro { grid-template-columns: minmax(0, 1fr); }
+    .home-intro { grid-template-columns: minmax(0, 1fr); row-gap: var(--space-2xl); }
+
+    /* In one column the title, the text under it and the signup stack up, so the text
+       changes font, colour and size, and sits closer to its title than to what follows */
+    .home-intro .intro-body p,
+    .has-big-type .opening ~ .page-intro p {
+        max-width: none;
+        font-family: var(--font-body);
+        font-size: var(--font-intro);
+        font-weight: var(--font-weight-body);
+        line-height: var(--line-height-body);
+        letter-spacing: normal;
+        color: var(--text-secondary);
+    }
+
+    .home-intro .intro-body p { text-wrap: pretty; }
+
+    /* A lead statement above body text keeps the heading font, a step down */
+    .has-big-type .lead { font-size: var(--font-title-featured); }
+
+    .opening:has(+ :is(.home-intro, .page-intro)),
+    .opening:has(+ .page-body > .lead:first-child) { margin-bottom: var(--space-lg); }
 
     /* With text at twice the size the button drops under the field instead of squeezing it */
     .has-big-type .email-form { flex-wrap: wrap; }
