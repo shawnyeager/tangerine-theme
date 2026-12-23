@@ -232,7 +232,8 @@ ol {
     padding-left: var(--space-lg);
 }
 
-ol {
+/* The numbers only: in text, tabular figures also widen the hyphens */
+ol > li::marker {
     font-variant-numeric: tabular-nums;
 }
 
@@ -524,11 +525,11 @@ p .action-link {
     margin-top: var(--space-xl);
 }
 
-/* Contact section: horizontal metadata strip on desktop, stacked on mobile */
+/* Contact section: one channel per row at every width, in order of preference */
 .contact-section {
     display: flex;
-    flex-wrap: wrap;
-    column-gap: var(--space-xl);
+    flex-direction: column;
+    align-items: flex-start;
     row-gap: var(--space-md);
     margin-top: var(--space-lg);
 }
@@ -537,6 +538,13 @@ p .action-link {
     margin-bottom: 0;
     min-width: 0;
     max-width: 100%;  /* long addresses wrap instead of overflowing */
+}
+
+/* Tap area reaches the minimum without moving the text */
+.contact-section a.info-value {
+    --tap-pad: max(0px, (var(--touch-target-min) - 1lh) / 2);
+    padding-block: var(--tap-pad);
+    margin-block: calc(-1 * var(--tap-pad));
 }
 
 /* ==========================================================================
@@ -1077,7 +1085,7 @@ body > .container > footer .footer-links {
     margin-top: var(--space-sm);
     margin-bottom: var(--space-xl);
     padding-bottom: var(--space-lg);
-    border-bottom: var(--border-subtle);
+    border-bottom: var(--border-width) solid var(--border-color);
 
     a {
         font-family: var(--font-heading);
@@ -1103,7 +1111,7 @@ body > .container > footer .footer-links {
 .writing-item {
     padding-bottom: var(--space-lg);
     margin-bottom: var(--space-lg);
-    border-bottom: var(--border-width) solid color-mix(in srgb, var(--border-color) 25%, transparent);
+    border-bottom: var(--border-width) solid var(--border-color);
 
     &:last-child {
         border-bottom: none;
@@ -2192,9 +2200,6 @@ div[style*="padding-bottom: 56.25%"] + p strong,
         display: none;
     }
     .pagination { flex-direction: column; align-items: flex-start; }
-    .contact-section {
-        flex-direction: column;
-    }
     .info-pair code {
         white-space: pre-line;     /* Preserve newlines, wrap at spaces (fingerprints) */
         overflow-wrap: break-word; /* Break long words if needed (npubs, keys) */

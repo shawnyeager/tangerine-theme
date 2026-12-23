@@ -295,14 +295,16 @@
     --font-opening-xl: clamp(3.25rem, 1.2rem + 9vw, 9rem);
     --font-opening-lg: clamp(2.5rem, 1.3rem + 5vw, 6rem);
     --font-opening-md: clamp(2.25rem, 1.3rem + 3.8vw, 4.75rem);
+    --font-opening-text: 3.875rem;  /* cap above a text column: about 23 characters a line */
     /* Big type supporting sizes: list titles, line under a title, header, footer links */
     --font-title-list: clamp(1.5rem, 1rem + 1.9vw, 2.625rem);
+    --font-reading: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);  /* 18px phone -> 20px desktop: about 75 characters a line */
     --font-caption: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
     --font-header: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);  /* 17px phone -> 20px desktop */
     --font-menu: clamp(0.9375rem, 0.86rem + 0.3vw, 1.125rem);
     --font-weight-black: 900;
-    --line-height-opening: 1.1;    /* Satoshi g over h or i needs 1.01; below that wrapped titles collide */
-    --opening-trim: -0.075em;      /* Pulls in the extra leading so spacing around a title stays optical */
+    --line-height-opening: 1.04;    /* Satoshi g over h or i needs 1.01; below that wrapped titles collide */
+    --opening-trim: -0.045em;      /* Pulls in the extra leading so spacing around a title stays optical */
     --letter-spacing-opening: -0.045em;
     --page-max-width: 100rem;  /* big-type frame stops growing here and centres */
     --page-gutter: clamp(1.25rem, 0.5rem + 2.6vw, 3.5rem);

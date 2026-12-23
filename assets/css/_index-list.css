@@ -1,14 +1,13 @@
 /* ==========================================================================
    EDITORIAL INDEX LIST
 
-   Unbulleted, hairline-ruled list for {{< index-list >}} / {{< index-item >}}
+   Unbulleted list, separated by space alone, for {{< index-list >}} / {{< index-item >}}
    (speaking appearances, routing links, directory indexes).
    Mirrors .writing-item rhythm without bullets or resting underlines.
    Bundled after main.css via layouts/partials/head/resources.html.
    ========================================================================== */
 
 #main-content .page-body ul.index-list {
-    --index-divider: var(--border-width) solid color-mix(in srgb, var(--border-color) 25%, transparent);
     list-style: none;
     margin-block: var(--space-md) var(--space-xl);
     padding-inline: 0;
@@ -16,11 +15,6 @@
 
 #main-content .page-body .index-item {
     margin: 0;
-    border-block-end: var(--index-divider);
-}
-
-#main-content .page-body .index-item:last-child {
-    border-block-end: none;
 }
 
 #main-content .page-body .index-list a.index-link {
@@ -82,7 +76,6 @@
     line-height: var(--line-height-body);
     color: var(--text-meta);
     text-wrap: pretty;
-    font-variant-numeric: tabular-nums;
 }
 
 /* Moves to the next line whole; breaks inside only when wider than the page */
@@ -91,10 +84,6 @@
 }
 
 @media (forced-colors: active) {
-    #main-content .page-body ul.index-list {
-        --index-divider: var(--border-width) solid CanvasText;
-    }
-
     #main-content .page-body .index-list a.index-link:hover .index-title,
     #main-content .page-body .index-list a.index-link:focus-visible .index-title {
         text-decoration: underline;
