@@ -49,7 +49,6 @@
 html {
     overflow-y: scroll; /* Prevent horizontal shift when scrollbar appears/disappears */
     scroll-behavior: smooth;
-    hanging-punctuation: first last; /* Safari only; silently ignored elsewhere */
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
 }
@@ -1234,6 +1233,7 @@ body > .container > footer .footer-links {
         margin-bottom: var(--para-gap-long-form);
         font-weight: var(--font-weight-body);
         color: var(--text-primary);
+        hanging-punctuation: first last; /* Safari only; hang quote marks in prose, not UI metadata */
     }
 
     /* Section subheads clearly outweigh paragraph rhythm */
@@ -1611,7 +1611,7 @@ body > .container > footer .footer-links {
 /* Prose content inline links — hairline underline at rest for WCAG
    distinguishability. The line recedes during reading; orange is hover
    confirmation only. Covers essays, notes, pages, homepage intro. */
-:is(.essay-body, .note-body, .page-body, .intro-body) > :not(.footnotes) a:not(.action-link):not(.back-link):not(.btn-primary):not(.info-value):not(.footnote-ref) {
+:is(.essay-body, .note-body, .page-body, .intro-body) > :not(.footnotes) a:not(.action-link):not(.back-link):not(.btn-primary):not(.footnote-ref) {
     color: inherit;
     text-decoration: underline;
     text-decoration-color: var(--underline-color-prose);
@@ -1870,18 +1870,18 @@ picture.headshot img {
 }
 
 .info-value {
-    color: var(--brand-orange);
-    text-decoration: none;
+    color: var(--text-primary);
+    text-decoration: underline;
+    text-decoration-color: var(--underline-color-prose);
+    text-decoration-thickness: var(--underline-thickness-hairline);
+    text-underline-offset: var(--underline-offset);
     font-size: var(--font-base);
     overflow-wrap: break-word;
-    transition: color var(--transition-fast);
+    transition: color var(--transition-fast), text-decoration-color var(--transition-fast);
 
     &:hover {
-        color: var(--brand-orange-hover);
-        text-decoration: underline;
-        text-decoration-color: var(--underline-color-brand);
-        text-decoration-thickness: var(--underline-thickness);
-        text-underline-offset: var(--underline-offset);
+        color: var(--brand-orange);
+        text-decoration-color: var(--brand-orange);
     }
 }
 
