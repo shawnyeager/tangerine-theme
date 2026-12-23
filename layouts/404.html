@@ -1,5 +1,5 @@
 {{ define "main" }}
-<h1 class="page-title">404</h1>
+{{ if .Site.Params.big_type }}{{ partial "opening.html" (dict "page" . "title" "404" "size" "xl") }}{{ else }}<h1 class="page-title">404</h1>{{ end }}
 <div class="page-body">
     <p>This link is broken. Like the money.</p>
     <p>But the <a href="{{ "writing" | relURL }}">writing</a> still works.</p>

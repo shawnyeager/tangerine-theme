@@ -50,6 +50,11 @@
     margin-bottom: var(--space-md);
 }
 
+/* Text at twice the size: one amount per row */
+@media (max-width: 18em) {
+    .amount-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
 .amount-btn {
     padding: var(--space-lg);
     background: transparent;
@@ -449,4 +454,10 @@
     .payment-status {
         padding: var(--space-xl);
     }
+}
+
+/* Text at twice the size: the custom amount gets the full row, the button goes under it */
+@media (max-width: 18em) {
+    .custom-amount-field { flex-wrap: wrap; }
+    .custom-amount-input { width: 100%; }
 }

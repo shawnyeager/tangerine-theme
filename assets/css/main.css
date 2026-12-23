@@ -10,7 +10,6 @@
  *   _keyboard-help.css                 - Keyboard shortcuts modal (triggered by ?)
  *   _block-easter-egg.css              - Mempool next-block visualization (type 'block')
  *   _reading-progress.css              - Brand bar as scroll progress indicator
- *   _chat.css                          - Go-to-Market Advisor overlay
  *   _v4v.css                           - Value for Value Lightning payment page (.com only)
  *   _consulting.css                    - Work-with-me page (service tiers, testimonials)
  *
@@ -179,16 +178,6 @@ h1 {
     opacity: var(--opacity-high);
 }
 
-/* Homepage display title - fluid prominent headline */
-h1.display-title {
-    font-size: var(--font-display);
-    font-weight: var(--font-weight-semibold);
-    line-height: var(--line-height-title);
-    margin-top: 0;
-    margin-bottom: var(--space-md);
-    letter-spacing: var(--letter-spacing-tight-xl);
-}
-
 /* Global headings - fluid semantic scale with light-dark color tokens */
 h2 {
     font-size: var(--font-heading-h2);
@@ -280,11 +269,9 @@ mark {
 h1, h2, h3, h4, h5, h6,
 blockquote,
 figcaption,
-.intro-tagline,
 .writing-item-title,
 .related-item-title,
-.email-signup-intro,
-.featured-block p {
+.email-signup-intro {
     text-wrap: balance;
 }
 
@@ -345,6 +332,16 @@ select:focus-visible,
     outline-offset: var(--focus-ring-offset);
     border-radius: var(--border-radius-sm);
 }
+
+/* Browser surfaces: selection and caret carry the brand color
+   -------------------------------------------------- */
+
+::selection {
+    background-color: color-mix(in srgb, var(--brand-orange) 18%, transparent);
+    color: var(--text-primary);
+}
+
+input, textarea { caret-color: var(--brand-orange); }
 
 /* Reduced Motion Support - Accessibility
    -------------------------------------------------- */
@@ -539,6 +536,7 @@ p .action-link {
 .contact-section .info-pair {
     margin-bottom: 0;
     min-width: 0;
+    max-width: 100%;  /* long addresses wrap instead of overflowing */
 }
 
 /* ==========================================================================
@@ -577,13 +575,6 @@ body > .container > header {
     margin-bottom: var(--header-margin-bottom);
 }
 
-.header-right {
-    display: flex;
-    align-items: center;
-    gap: var(--space-lg);
-    min-width: 0;
-}
-
 header nav {
     font-family: var(--font-heading);
     font-size: var(--font-nav);
@@ -592,12 +583,6 @@ header nav {
     align-items: center;
     gap: var(--space-xs) var(--space-lg);
     margin-bottom: 0;
-}
-
-@media (max-width: 600px) {
-    .header-right {
-        gap: var(--space-md); /* Match nav gap on mobile */
-    }
 }
 
 main .container {
@@ -814,61 +799,13 @@ body > .container > footer .footer-links {
    Sections connect to footer via margin-bottom: 0 on last section.
    ========================================================================== */
 
-.site-intro {
-    margin-bottom: calc(var(--section-gap) + var(--space-lg));
-    color: var(--text-secondary);
-    font-size: var(--font-intro);
-    line-height: var(--line-height-reading);
-}
-
-/* Accent text - brand orange */
-
-/* Tagline - prominent subheadline */
-.intro-tagline {
-    font-family: var(--font-heading);
-    font-size: var(--font-heading-h2);
-    font-weight: var(--font-weight-medium);
-    color: var(--text-secondary);
-    line-height: var(--line-height-heading);
-    margin-top: var(--space-lg);
-    margin-bottom: var(--space-sm);
-}
-
-/* Sectors - subtle, no divider */
-.intro-sectors {
-    font-family: var(--font-heading);
-    font-size: var(--font-sm);
-    font-weight: var(--font-weight-semibold);
-    color: var(--text-meta);
-    letter-spacing: var(--letter-spacing-wide);
-    text-transform: uppercase;
-    margin-bottom: var(--space-md);
-}
-
 /* Intro body paragraphs */
-.site-intro .intro-body {
-    color: var(--text-secondary);
-}
-
 .intro-body p {
     margin-bottom: var(--space-lg);
 }
 
 .intro-body p:last-of-type {
     margin-bottom: 0;
-}
-
-/* CTA group in intro - inline buttons */
-.site-intro .cta-group {
-    flex-direction: row;
-    align-items: baseline;
-    gap: var(--space-md);
-    margin-top: var(--space-lg);
-}
-
-/* Inline email signup in intro — breathing room from body copy */
-.site-intro .inline-email-signup {
-    margin-top: var(--section-gap);
 }
 
 /* ==========================================================================
@@ -963,40 +900,10 @@ body > .container > footer .footer-links {
     transition: color var(--transition-fast);
 }
 
-.site-intro .action-link {
-    display: block;
-    margin-top: var(--space-md);
-    font-size: inherit;
-}
-
 /* Homepage intro mobile adjustments */
 @media (max-width: 600px) {
-    .site-intro {
-        margin-bottom: var(--space-2xl);
-    }
-
-    .intro-tagline {
-        margin-bottom: var(--space-xs);
-    }
-
-    .intro-sectors {
-        font-size: var(--font-xs);
-        letter-spacing: var(--letter-spacing-wide);
-        margin-bottom: var(--space-sm);
-    }
-
     .intro-body p {
         margin-bottom: var(--space-md);
-    }
-
-    .site-intro .cta-group {
-        flex-direction: column;
-        gap: 0;
-        margin-top: var(--space-md);
-    }
-
-    .site-intro .secondary-link {
-        font-size: var(--font-sm);
     }
 }
 
@@ -1028,33 +935,6 @@ body > .container > footer .footer-links {
 /* Reduce spacing between section label and topic tags in topics section */
 .topics .section-label-small {
     margin-bottom: var(--space-xs);  /* 8px - tight grouping with topic tags */
-}
-
-/* Featured block — shared pattern for featured sections (essay, project, etc.) */
-.featured-block {
-    margin-bottom: var(--section-gap);
-
-    h3 {
-        font-size: var(--font-title-featured);
-        font-weight: var(--font-weight-medium);
-        line-height: var(--line-height-title);  /* Display-prominent title, match single-page essay titles */
-        margin-top: 0;
-        margin-bottom: var(--space-sm);
-
-        a {
-            color: var(--text-primary);
-
-            &:hover {
-                color: var(--brand-orange);
-            }
-        }
-    }
-
-    p {
-        margin-bottom: var(--space-sm);
-        font-size: var(--font-prose);
-        line-height: var(--line-height-reading);
-    }
 }
 
 /* ==========================================================================
@@ -1142,13 +1022,6 @@ body > .container > footer .footer-links {
     margin-bottom: var(--space-xs);  /* Tight coupling to meta/subtitle; body controls gap via margin-top */
     letter-spacing: var(--letter-spacing-tight-xl);
     overflow-wrap: break-word;
-}
-
-.page-subtitle {
-    font-size: var(--font-lg);
-    color: var(--text-secondary);
-    margin-top: 0;
-    margin-bottom: var(--space-lg);
 }
 
 .page-intro {
@@ -1340,18 +1213,6 @@ body > .container > footer .footer-links {
     line-height: 0;
 }
 
-/* Essay/note titles - medium weight, size provides hierarchy.
-   text-wrap: balance inherited from the global heading rule. */
-.essay-title-single,
-.note-title-single {
-    font-size: var(--font-title-page);
-    font-weight: var(--font-weight-semibold);
-    line-height: var(--line-height-title);
-    margin-bottom: var(--space-xs);  /* Tight coupling to metadata below */
-    letter-spacing: var(--letter-spacing-tight-xl);
-    overflow-wrap: break-word;
-}
-
 .essay-body,
 .note-body {
     font-size: var(--font-prose);
@@ -1412,15 +1273,12 @@ body > .container > footer .footer-links {
 
 /* Reading content uses primary color for optimal contrast */
 .page-body p,
-.page-body li,
-.featured-block p {
+.page-body li {
     color: var(--text-primary);
 }
 
 /* Lead text — larger introductory text for page openers.
-   Used by the {{< intro >}} shortcode. Not related to .site-intro
-   despite similar properties — .site-intro is a layout container,
-   .lead is a standalone text treatment. */
+   Used by the {{< intro >}} shortcode. */
 .lead {
     font-size: var(--font-heading-h3);
     color: var(--text-secondary);
@@ -2134,8 +1992,8 @@ html[data-theme="dark"] {
 
 @media print {
     /* Hide non-content chrome and conversion/navigation UI */
-    body::before, nav, footer, .topic-tags,
-    .skip-link, .chat-header-trigger, .essay-signup,
+    body::before, nav, body > .container > footer, .topic-tags,
+    .skip-link, .essay-signup,
     .related-reading, .content-nav {
         display: none !important;
     }

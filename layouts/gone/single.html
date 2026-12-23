@@ -7,7 +7,7 @@ Uses:
 */}}
 
 {{ define "main" }}
-<h1 class="page-title">Gone</h1>
+{{ if .Site.Params.big_type }}{{ partial "opening.html" (dict "page" . "title" "Gone" "size" "sm") }}{{ else }}<h1 class="page-title">Gone</h1>{{ end }}
 <div class="page-body">
     {{ if eq .Site.Params.content_type "notes" }}
     <p>I took this page down. If you're looking for something I wrote, try the <a href="{{ "notes" | relURL }}">notes</a>.</p>

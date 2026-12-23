@@ -26,8 +26,8 @@ date/type line (the homepage list matches the live design without it).
         {{- if $meta }}
         {{ partial "item-meta.html" (dict "page" . "prefix" "related-item") }}
         {{- end }}
-        <h3 class="related-item-title">{{ .Title }}</h3>
-        {{- with .Description }}<span class="related-item-desc">{{ . }}</span>{{ end }}
+        <h3 class="related-item-title">{{ if site.Params.big_type }}{{ replace .Title "'" "’" }}{{ else }}{{ .Title }}{{ end }}</h3>
+        {{- with .Description }}<span class="related-item-desc">{{ if site.Params.big_type }}{{ replace . "'" "’" }}{{ else }}{{ . }}{{ end }}</span>{{ end }}
     </a>
 </article>
 {{- end -}}

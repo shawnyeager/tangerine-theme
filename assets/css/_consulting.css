@@ -104,6 +104,8 @@
     color: var(--brand-orange);
     padding: var(--space-md) var(--space-lg);
     margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
 }
 
 .service-tier__details {

@@ -1,15 +1,5 @@
 <header aria-label="Site header">
     {{- $faviconStyle := .Site.Params.favicon_style | default "solid" -}}
     <a href="{{ "/" | relURL }}" class="home-link" aria-label="Home"><span class="home-square{{ if eq $faviconStyle "outlined" }} home-square--outlined{{ else if eq $faviconStyle "dot" }} home-square--dot{{ end }}"></span></a>
-    <div class="header-right">
-        {{ partial "navigation.html" . }}
-        <button class="chat-header-trigger" type="button" title="Go-to-Market Advisor" aria-label="Go-to-Market Advisor chat"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 -0.15 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>
-    </div>
+    {{ partial "navigation.html" . }}
 </header>
-<script>
-    document.querySelector('.chat-header-trigger')?.addEventListener('click', function () {
-        if (window.__chatJS) {
-            import(window.__chatJS).then(function (m) { m.showChat(); });
-        }
-    });
-</script>

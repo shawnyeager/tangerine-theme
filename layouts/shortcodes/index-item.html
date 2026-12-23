@@ -13,6 +13,7 @@ Parameters:
 {{- $event := .Get "event" -}}
 {{- if not $title -}}{{- errorf "index-item shortcode: 'title' parameter is required in %s" .Position -}}{{- end -}}
 {{- if not $url -}}{{- errorf "index-item shortcode: 'url' parameter is required in %s" .Position -}}{{- end -}}
+{{- if site.Params.big_type }}{{ $title = replace $title "'" "’" }}{{ end -}}
 <li class="index-item">
     <a href="{{ $url }}" class="index-link{{ if $event }} plausible-event-name={{ $event }}{{ end }}">
         <span class="index-title">{{ $title }}</span>

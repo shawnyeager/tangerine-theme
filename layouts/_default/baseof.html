@@ -8,7 +8,10 @@ URL Helper Standards:
 */}}
 <html lang="{{ .Site.Language.Locale }}">
 {{ partial "head.html" . }}
-<body{{ with .File }} class="{{ .TranslationBaseName }}-page"{{ end }}>
+{{- $classes := slice -}}
+{{- with .File }}{{ $classes = $classes | append (printf "%s-page" .TranslationBaseName) }}{{ end -}}
+{{- if .Site.Params.big_type }}{{ $classes = $classes | append "has-big-type" }}{{ end -}}
+<body{{ with $classes }} class="{{ delimit . " " }}"{{ end }}>
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <div class="container">
         {{ partial "header.html" . }}
@@ -20,9 +23,8 @@ URL Helper Standards:
 
     <!-- Keyboard Shortcuts: d (theme), a (auto), j/k (scroll), gg/G (top/bottom), ? (help) -->
     {{- $mempool := resources.Get "js/mempool.js" | minify | fingerprint -}}
-    {{- $chat := resources.Get "js/chat.js" | minify | fingerprint -}}
     {{- $js := resources.Get "js/keyboard-shortcuts.js" | minify | fingerprint -}}
-    <script>window.__mempoolJS = "{{ $mempool.RelPermalink }}";window.__chatJS = "{{ $chat.RelPermalink }}";</script>
+    <script>window.__mempoolJS = "{{ $mempool.RelPermalink }}";</script>
     <script src="{{ $js.RelPermalink }}" defer></script>
 
     <!-- Reading Progress: brand bar fills on essay/note pages -->
