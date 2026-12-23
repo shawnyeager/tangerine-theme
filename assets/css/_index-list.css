@@ -33,9 +33,15 @@
         opacity var(--transition-instant);
 }
 
-#main-content .page-body .index-list a.index-link:hover {
-    color: var(--brand-orange);
-    text-decoration: none;
+@media (hover: hover) {
+    #main-content .page-body .index-list a.index-link:hover {
+        color: var(--brand-orange);
+        text-decoration: none;
+    }
+
+    #main-content .page-body .index-list a.index-link:hover .index-title {
+        color: var(--brand-orange);
+    }
 }
 
 #main-content .page-body .index-list a.index-link:active {
@@ -60,7 +66,6 @@
     transition: color var(--transition-instant);
 }
 
-#main-content .page-body .index-list a.index-link:hover .index-title,
 #main-content .page-body .index-list a.index-link:focus-visible .index-title {
     color: var(--brand-orange);
 }
@@ -81,6 +86,8 @@
 /* Moves to the next line whole; breaks inside only when wider than the page */
 .index-meta-tail {
     display: inline-block;
+    max-width: 100%;
+    hanging-punctuation: none;
 }
 
 @media (forced-colors: active) {
