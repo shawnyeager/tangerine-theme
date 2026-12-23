@@ -63,6 +63,8 @@ body {
     background: var(--background-body);
     transition: background-color var(--transition-fast), color var(--transition-fast);
     letter-spacing: var(--letter-spacing-body);
+    font-optical-sizing: auto;
+    font-kerning: normal;
 }
 
 code,
@@ -268,7 +270,6 @@ mark {
    nav, footer, and meta strings don't pay the layout cost. */
 
 h1, h2, h3, h4, h5, h6,
-blockquote,
 figcaption,
 .writing-item-title,
 .related-item-title,
@@ -278,7 +279,7 @@ figcaption,
 
 /* :where() keeps this as a zero-specificity default so class-level
    overrides (e.g., .lead) win without specificity wars. */
-:where(.essay-body, .note-body, .page-body, .intro-body) :is(p, li),
+:where(.essay-body, .note-body, .page-body, .intro-body) :is(p, li, blockquote),
 .writing-item-desc,
 .related-item-desc {
     text-wrap: pretty;
@@ -980,6 +981,8 @@ body > .container > footer .footer-links {
     margin-bottom: 0;  /* Parent .topics controls spacing */
 
     a {
+        font-family: var(--font-heading);
+        font-weight: var(--font-weight-medium);
         color: var(--text-meta);
         text-decoration: none;
         font-size: var(--font-sm);
@@ -1608,7 +1611,7 @@ body > .container > footer .footer-links {
 /* Prose content inline links — hairline underline at rest for WCAG
    distinguishability. The line recedes during reading; orange is hover
    confirmation only. Covers essays, notes, pages, homepage intro. */
-:is(.essay-body, .note-body, .page-body, .intro-body) > :not(.footnotes) a:not(.action-link):not(.back-link):not(.btn-primary) {
+:is(.essay-body, .note-body, .page-body, .intro-body) > :not(.footnotes) a:not(.action-link):not(.back-link):not(.btn-primary):not(.info-value):not(.footnote-ref) {
     color: inherit;
     text-decoration: underline;
     text-decoration-color: var(--underline-color-prose);
@@ -1619,6 +1622,18 @@ body > .container > footer .footer-links {
     &:hover {
         color: var(--brand-orange);
         text-decoration-color: var(--brand-orange);
+    }
+}
+
+/* Footnote references — clean superscript without baseline-colliding underline */
+:is(.essay-body, .note-body, .page-body) a.footnote-ref {
+    color: var(--text-meta);
+    text-decoration: none;
+    padding-inline: var(--space-3xs);
+
+    &:hover {
+        color: var(--brand-orange);
+        text-decoration: none;
     }
 }
 
@@ -1848,7 +1863,8 @@ picture.headshot img {
 }
 
 .info-label {
-    font-weight: var(--font-weight-normal);
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-medium);
     color: var(--text-meta);
     font-size: var(--font-sm);
 }
@@ -1939,12 +1955,16 @@ picture.headshot img {
 @media (prefers-color-scheme: dark) {
     html:not([data-theme="light"]) {
         --font-weight-body: var(--font-weight-body-dark);
+        --font-weight-black: var(--font-weight-opening);
+        --letter-spacing-body: var(--letter-spacing-body-dark);
         --para-gap-long-form: var(--para-gap-long-form-dark);
         --shadow-content-light: var(--shadow-content-dark);
     }
 }
 html[data-theme="dark"] {
     --font-weight-body: var(--font-weight-body-dark);
+    --font-weight-black: var(--font-weight-opening);
+    --letter-spacing-body: var(--letter-spacing-body-dark);
     --para-gap-long-form: var(--para-gap-long-form-dark);
     --shadow-content-light: var(--shadow-content-dark);
 }
@@ -1962,7 +1982,7 @@ html[data-theme="light"] {
         }
 
         :is(.essay-body, .note-body, .page-body) :is(strong, b) {
-            font-weight: var(--font-weight-semibold);
+            font-weight: var(--font-weight-strong-dark);
         }
 
         .essay-section-header,
@@ -1980,7 +2000,7 @@ html[data-theme="dark"] {
     }
 
     :is(.essay-body, .note-body, .page-body) :is(strong, b) {
-        font-weight: var(--font-weight-semibold);
+        font-weight: var(--font-weight-strong-dark);
     }
 
     .essay-section-header,
