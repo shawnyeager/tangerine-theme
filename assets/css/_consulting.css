@@ -234,9 +234,8 @@
     color: var(--text-secondary);
     line-height: var(--line-height-body);
     margin: 0 0 var(--space-sm) 0;
-    text-wrap: balance;
-    /* At --font-base across the full column, lines ran ~90 characters.
-       Inter averages well under 1ch per character, so --measure-quote lands near 70. */
+    text-wrap: pretty;
+    /* Keep multi-sentence quotes inside a comfortable reading measure. */
     max-width: var(--measure-quote);
 }
 

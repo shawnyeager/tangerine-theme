@@ -10,10 +10,10 @@
 
    Dual-font system for visual hierarchy:
    - Satoshi (37KB): Headings, nav, section labels - clear weight hierarchy
-   - Inter (149KB upright + 100KB italic): Body text, lists, blockquotes - optimal readability
+   - IBM Plex Sans (46KB upright + 50KB italic): Body text, lists, blockquotes - crisp engineered readability
 
    Strategy: font-display: optional with preload for upright faces eliminates layout shift;
-   metric-matched fallbacks stabilize uncached first paints; Inter italic uses swap (same metrics).
+   metric-matched fallbacks stabilize uncached first paints; italic uses swap (same metrics).
    ========================================================================== */
 
 @font-face {
@@ -34,27 +34,27 @@
 }
 
 @font-face {
-    font-family: 'Inter';
-    font-weight: 300 700;
+    font-family: 'IBM Plex Sans';
+    font-weight: 100 700;
     font-style: normal;
     font-display: optional;
-    src: url('/fonts/Inter-Variable.woff2') format('woff2');
+    src: url('/fonts/IBMPlexSans-Variable.woff2') format('woff2');
 }
 
 @font-face {
-    font-family: 'Inter';
-    font-weight: 300 700;
+    font-family: 'IBM Plex Sans';
+    font-weight: 100 700;
     font-style: italic;
     font-display: swap;
-    src: url('/fonts/Inter-Italic-Variable.woff2') format('woff2');
+    src: url('/fonts/IBMPlexSans-Italic-Variable.woff2') format('woff2');
 }
 
 @font-face {
-    font-family: 'Inter Fallback';
+    font-family: 'IBM Plex Sans Fallback';
     src: local('Helvetica Neue'), local('Arial'), local('Roboto');
-    size-adjust: 107%;
-    ascent-override: 90%;
-    descent-override: 22.5%;
+    size-adjust: 100%;
+    ascent-override: 102.5%;
+    descent-override: 27.5%;
     line-gap-override: 0%;
 }
 
@@ -122,30 +122,33 @@
 
     /* Typography - Dual font system */
     --font-heading: 'Satoshi', 'Satoshi Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    --font-body: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-body: 'IBM Plex Sans', 'IBM Plex Sans Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-monospace: 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, 'Courier New', monospace;
-    --line-height-body: 1.55;
+    --line-height-body: 1.58;
     --line-height-title: 1.15;    /* Tight line-height for large display titles */
     --line-height-heading: 1.3;   /* In-content headings and multi-line list titles */
-    --line-height-reading: 1.6;   /* Generous leading for long-form Inter prose */
+    --line-height-reading: 1.65;  /* Generous leading for long-form IBM Plex Sans prose */
     --line-height-none: 1;        /* Single-line elements (badges, icons, nav links) */
 
     /* Font Weights */
     --font-weight-light: 300;
     --font-weight-normal: 400;
-    --font-weight-body: 400;        /* Variable Inter: 400 light, 365 dark (overrides in main.css) */
-    --font-weight-body-dark: 365;   /* Compensates for light-on-dark optical irradiation */
+    --font-weight-body: 400;          /* Variable IBM Plex Sans: 400 light, 375 dark (overrides in main.css) */
+    --font-weight-body-dark: 375;     /* Compensates for light-on-dark optical irradiation */
     --font-weight-list-title: 500;
     --font-weight-medium: 500;
+    --font-weight-strong-dark: 575;   /* Matches 400 -> 600 optical step against dark-mode body */
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
+    --font-weight-opening: 800;       /* Essay/page openings and dark-mode display titles */
 
     /* Letter Spacing */
     --letter-spacing-tight-xl: -0.03em;
     --letter-spacing-tight-lg: -0.025em;
     --letter-spacing-tight-md: -0.02em;
     --letter-spacing-wide: 0.05em;
-    --letter-spacing-body: -0.005em;
+    --letter-spacing-body: -0.003em;
+    --letter-spacing-body-dark: 0em;
 
     /* Spacing Tokens */
     --space-3xs: 0.125rem;       /* 2px - Optical nudges, near-zero gaps */
@@ -165,8 +168,8 @@
 
     /* Long-form paragraph spacing (light mode default;
        dark mode overrides to --para-gap-long-form-dark in main.css) */
-    --para-gap-long-form: 1.25rem;
-    --para-gap-long-form-dark: 1.375rem;
+    --para-gap-long-form: 1.5rem;
+    --para-gap-long-form-dark: 1.625rem;
 
     /* Component Sizing */
     --content-max-width: 43.75rem;  /* 700px at 16px root, scales with root font-size */
@@ -261,8 +264,8 @@
     --border-width: 1px;
     /* Float-to-text cap alignment
        Offsets a float's top edge to align with adjacent text cap line.
-       Derived: (line-height 1.6 - Inter cap ratio 1490/2048) / 2 = 0.4362em */
-    --float-cap-offset: 0.4362em;
+       Derived: (line-height 1.65 - IBM Plex Sans cap ratio 698/1000) / 2 = 0.476em */
+    --float-cap-offset: 0.476em;
 
     /* Content Element Sizing */
     --avatar-size-xs: 3rem;         /* 48px inline mobile testimonial avatar */
@@ -298,15 +301,16 @@
     --font-opening-text: 3.875rem;  /* cap above a text column: about 23 characters a line */
     /* Big type supporting sizes: list titles, line under a title, header, footer links */
     --font-title-list: clamp(1.5rem, 1rem + 1.9vw, 2.625rem);
-    --font-reading: clamp(1.125rem, 1.08rem + 0.2vw, 1.25rem);  /* 18px phone -> 20px desktop: about 75 characters a line */
+    --font-reading: clamp(1.125rem, 1.08rem + 0.2vw, 1.21875rem);  /* 18px phone -> 19.5px desktop: ~72ch in IBM Plex Sans */
     --font-intro: 1.25rem;  /* text under a title on one-column screens: reading font, softer colour */
     --font-caption: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
-    --font-header: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);  /* 17px phone -> 20px desktop */
+    --font-header: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);  /* 16px phone -> 18px desktop */
     --font-menu: clamp(0.9375rem, 0.86rem + 0.3vw, 1.125rem);
     --font-weight-black: 900;
     --line-height-opening: 1.04;    /* Satoshi g over h or i needs 1.01; below that wrapped titles collide */
     --opening-trim: -0.045em;      /* Pulls in the extra leading so spacing around a title stays optical */
-    --letter-spacing-opening: -0.045em;
+    --letter-spacing-opening-xl: -0.04em;  /* XL hero display tracking */
+    --letter-spacing-opening: -0.03em;     /* LG/MD and column-capped opening tracking */
     --page-max-width: 100rem;  /* big-type frame stops growing here and centres */
     --page-gutter: clamp(1.25rem, 0.5rem + 2.6vw, 3.5rem);
 
@@ -340,6 +344,7 @@
 
     /* Border utilities */
     --border-subtle: var(--border-width) solid color-mix(in srgb, var(--border-color) 50%, transparent);
+    --border-list-rule: var(--border-width) solid color-mix(in srgb, var(--text-primary) 28%, transparent);
 }
 
 /* Manual Theme Override - User can force light or dark mode via 'd' keyboard toggle

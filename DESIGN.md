@@ -1,6 +1,6 @@
 ---
 name: tangerine-theme
-description: Shared design-system foundation for shawnyeager.com, shawnyeager-share, and gtm-map. Tinted neutrals, one earned accent, Satoshi/Inter, flat chrome. This is the canonical token layer; consuming projects reference it and document only their deltas.
+description: Shared design-system foundation for shawnyeager.com, shawnyeager-share, and gtm-map. Tinted neutrals, one earned accent, Satoshi/IBM Plex Sans, flat chrome. This is the canonical token layer; consuming projects reference it and document only their deltas.
 colors:
   trust-revolution-orange: "light-dark(#d63900, #FF5733)"
   trust-revolution-orange-hover: "light-dark(#bf3300, #FF6B47)"
@@ -35,11 +35,11 @@ typography:
     lineHeight: 1.3
     letterSpacing: "-0.02em"
   body:
-    fontFamily: "Inter, 'Inter Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
-    fontSize: "clamp(1rem, 0.96rem + 0.16vw, 1.0625rem)"
+    fontFamily: "'IBM Plex Sans', 'IBM Plex Sans Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+    fontSize: "clamp(1.125rem, 1.08rem + 0.2vw, 1.21875rem)"
     fontWeight: 400
-    lineHeight: 1.6
-    letterSpacing: "-0.005em"
+    lineHeight: 1.65
+    letterSpacing: "-0.003em"
   label:
     fontFamily: "Satoshi, 'Satoshi Fallback', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
     fontSize: "0.875rem"
@@ -107,7 +107,7 @@ its own.
 **Key characteristics:**
 - Tinted-neutral palette: warm in light mode, cool blue-charcoal in dark mode. Never pure black or white.
 - One earned accent (Trust Revolution Orange) on ≤10% of any surface.
-- Two-font hierarchy: Satoshi (geometric) for structure and UI, Inter (humanist) for prose.
+- Two-font hierarchy: Satoshi (geometric) for structure and UI, IBM Plex Sans (engineered neo-grotesk) for prose.
 - Light and dark via CSS `light-dark()` and `color-scheme`. Never duplicate stylesheets.
 - Flat chrome; a single tier of content elevation. Depth from tint and hairline borders, not shadow.
 - WCAG 2.1 AA contrast as a baseline, verified in both modes.
@@ -148,27 +148,27 @@ A tinted-neutral palette anchored by a single accent.
 ## 3. Typography
 
 **Display Font:** Satoshi (variable, 300–900) with metric-matched `'Satoshi Fallback'` and `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`.
-**Body Font:** Inter (variable, 300–700, `opsz` 14–32, upright + italic) with metric-matched `'Inter Fallback'` and the same system stack.
+**Body Font:** IBM Plex Sans (variable, 100–700, upright + italic) with metric-matched `'IBM Plex Sans Fallback'` and `-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif`.
 **Mono Font:** system stack only (SF Mono / Monaco / Cascadia Code / Roboto Mono / Consolas / Courier New).
 
-**Character:** Satoshi is geometric and modern, used for structure and UI. Inter is humanist and readable, used for long-form prose. The pairing creates hierarchy by font choice as well as size.
+**Character:** Satoshi is geometric and bold, used for structure and UI. IBM Plex Sans is engineered and crisp, with unmistakable `I`/`l` disambiguation and true cursive italics for long-form prose. The pairing keeps modernist sharpness across reading and diagnostic surfaces.
 
 The document root stays at browser default (`100%`, respecting user zoom and font-size settings). Fluidity lives on semantic role tokens via `clamp()` rather than scaling `html`, keeping `rem` spacing and `--content-max-width` (`43.75rem` = 700px) predictable across viewports.
 
 ### Hierarchy
 
-- **Display** (Satoshi, 600, fluid `36px → 56px`, line-height 1.15, tracking -0.03em): Hero use only.
-- **Headline** (Satoshi, 600, fluid `26px → 34px`, line-height 1.15, tracking -0.03em): Page, essay, and note H1.
-- **Title** (Satoshi, 600, fluid `20px → 24px`, line-height 1.3, tracking -0.02em): H2 / section headings.
-- **Prose** (Inter, 400 light / 365 dark, fluid `16px → 17px`, line-height 1.6, tracking -0.005em): Unified reading body across essays, notes, and pages. Line length stays inside ~66–74ch on desktop and ~45–51ch on modern phones.
-- **Nav** (Satoshi, 500, fluid `15px → 16px`, line-height 1): Quiet header navigation that stays below prose size.
-- **Label** (Satoshi, 500, 14px, tracking +0.05em): Section labels, small UI text, ghost buttons.
+- **Display** (Satoshi, 900 light / 800 dark on XL, 800 on LG/MD, tracking -0.04em XL / -0.03em LG/MD): Page openings and hero display.
+- **Headline** (Satoshi, 800, fluid `26px → 34px` or capped `62px` in big-type, line-height 1.04–1.15, tracking -0.03em): Page, essay, and note H1.
+- **Title** (Satoshi, 700, fluid `22px → 28px`, line-height 1.3, tracking -0.02em): H2 / section headings.
+- **Prose** (IBM Plex Sans, 400 light / 375 dark, strong 600 light / 575 dark, fluid `18px → 19.5px` in big-type, line-height 1.65, tracking -0.003em light / 0 dark): Unified reading body across essays, notes, and pages. Line length stays inside ~68–74ch on desktop and ~45–51ch on modern phones.
+- **Nav** (Satoshi, 500, active 600, fluid `16px → 18px`, line-height 1): Quiet header navigation that stays below prose size.
+- **Label** (Satoshi, 500–600, 14px–16px, tracking +0.05em): Section labels, small UI text, ghost buttons.
 
 ### Named Rules
 
-**The Two-Font Rule.** Satoshi for structure (headings, nav, UI labels, buttons). Inter for prose (body, lists, blockquotes, captions). Never mix within an element; the contrast carries the hierarchy.
+**The Two-Font Rule.** Satoshi for structure (headings, nav, UI labels, buttons, metadata). IBM Plex Sans for prose (body, lists, blockquotes, descriptions, captions). Never mix within an element; the contrast carries the hierarchy.
 
-**The Tight-Tracking Rule.** Headings use negative tracking (-0.02em to -0.03em) for optical density; prose uses -0.005em so Inter's optical-size axis carries character fit cleanly. Wide tracking (+0.05em) is reserved for labels and small uppercase. Never mix tracking strategies within one element.
+**The Tight-Tracking Rule.** Headings use scale-aware negative tracking (-0.04em on XL display, -0.03em on LG/MD and list titles, -0.02em on subheadings) for optical density; prose uses -0.003em in light mode and 0 in dark mode. Wide tracking (+0.05em) is reserved for labels and small uppercase. Never mix tracking strategies within one element.
 
 ## 4. Elevation
 
@@ -217,13 +217,13 @@ Text selection is `--brand-orange` at 18% under primary text, and the caret in e
 Utility and hub pages (such as About, Contact, Media, and Work With Me) divide major blocks with `{{< section-label "..." >}}` (an uppercase Satoshi label preceded by a short Trust Revolution Orange bar). Direct contact channels always sit inside `.contact-section`, which stacks `.info-pair` items one per row at every width (`row-gap: var(--space-md)`), preferred channel first. Never fork `.contact-section` into page-specific variants.
 
 ### Editorial Index List
-Unbulleted list with no dividers (`{{< index-list >}}` + `{{< index-item title="..." meta="..." url="..." >}}`, optional `event` for Plausible) styled in `_index-list.css`. Mirrors `.writing-item`: Satoshi title with no resting underline (shifts to `--brand-orange` on hover/focus), muted Inter metadata (`· <tail>` kept together), rows separated by space alone, and 48px full-row tap targets. Used for speaking appearances, routing links, and directory lists.
+Unbulleted list with no dividers (`{{< index-list >}}` + `{{< index-item title="..." meta="..." url="..." >}}`, optional `event` for Plausible) styled in `_index-list.css`. Mirrors `.writing-item`: Satoshi title with no resting underline (shifts to `--brand-orange` on hover/focus), muted IBM Plex Sans metadata (`· <tail>` kept together), rows separated by space alone, and 48px full-row tap targets. Used for speaking appearances, routing links, and directory lists.
 
 ### List item meta
-`partials/item-meta.html` renders the date + type line ("Oct 2026 · ESSAY") for every dated list: the writing stream, topic pages, and Keep reading. Pass the host list's class prefix (`writing-item`, `related-item`); both prefixes share one rule set. `content-card.html` takes `(dict "page" . "meta" false)` where a list should stay undated.
+`partials/item-meta.html` renders the date + type line ("Oct 2026 · Essay") for every dated list: the writing stream, topic pages, and Keep reading. Pass the host list's class prefix (`writing-item`, `related-item`); both prefixes share one rule set in Satoshi 500 to match `.opening-caption`. `content-card.html` takes `(dict "page" . "meta" false)` where a list should stay undated.
 
 ### Big type (opt-in: `big_type = true`)
-Pages open on a large black-weight Satoshi title (`partials/opening.html`), left-aligned with whatever sits below it, with an optional line under it: above a text column the title keeps to the column, left and right, capped at `--font-opening-text` (62px, about 23 characters a line); above a full-width list (`.wide`), or alone on the page, it starts at the page gutter. The footer's signup and links follow the same edge as the title; the rule above them always spans the page. Pages differ only in type size (`--font-opening-xl` to `-sm`). Reading text keeps its column, except an intro above a full-width list, which starts on the same edge as the title and the list; lists marked `.wide` run full width, title left and description right, separated by solid rules. The signup button and the home square use `--brand-orange-solid`. No ornament: hierarchy comes from the type alone. Vertical rhythm: titles start at the same height on every page (sized by width, never by screen height); titles use `--line-height-opening` (1.04) because a Satoshi g over an h or i collides below 1.01, and `--opening-trim` takes the extra leading back out above and below; below 900px the text under a title (home, Writing, Topics) switches to the reading font at `--font-intro` (20px) in `--text-secondary`, 24px under the title and 48px above the signup, while a `.lead` statement keeps the heading font at `--font-title-featured`; caption at least 16px under the title, growing with the title so it clears descenders; 48px between sections; 24px from a label to its content; 64px above the footer rule, or 32px when the page closes on a link row. Supporting sizes by role: list titles and the footer signup share `--font-title-list`; in-page signups and section headings `--font-title-featured`; the header is only the home square and the menu, square on the left edge and menu ending on the right edge, set in `--font-header` (17px on phones, 20px on desktop); footer links use `--font-menu`; reading text, quotes and contact details `--font-reading` (18px on phones, 20px on desktop, about 75 characters a line); list descriptions, press bios and links under body text 18px; section labels, descriptions and buttons 16px; dates, roles and field labels 14px, the smallest size used; topic tags are 16px on desktop and 14px on phones, where the tap area extends halfway into the gaps around each tag. Shared values: `--page-start` (where every title begins), `--email-field-width` (the field, and the footer links under it), `--line-height-lead` (intro and latest-essay text). File: `_big-type.css`.
+Pages open on a large Satoshi title (`partials/opening.html` — 900 light / 800 dark with -0.04em tracking on XL, 800 with -0.03em tracking on LG/MD and column-capped openings), left-aligned with whatever sits below it, with an optional line under it: above a text column the title keeps to the column, left and right, capped at `--font-opening-text` (62px, about 23 characters a line); above a full-width list (`.wide`), or alone on the page, it starts at the page gutter. The footer's signup and links follow the same edge as the title; the rule above them always spans the page. Pages differ only in type size (`--font-opening-xl` to `-md`). Reading text keeps its column, except an intro above a full-width list, which starts on the same edge as the title and the list; lists marked `.wide` run full width, title left and description right, separated by crisp 1px rules (`--border-list-rule`). The signup button and the home square use `--brand-orange-solid`. No ornament: hierarchy comes from the type alone. Vertical rhythm: titles start at the same height on every page (sized by width, never by screen height); titles use `--line-height-opening` (1.04) because a Satoshi g over an h or i collides below 1.01, and `--opening-trim` takes the extra leading back out above and below; multi-sentence intros and latest-essay summaries use IBM Plex Sans at `--font-reading` in `--text-secondary`, while a `.lead` statement keeps Satoshi at `--font-title-featured`; caption at least 16px under the title, growing with the title so it clears descenders; 48px between sections (including essay H2s); 24px paragraph rhythm (26px dark) and 24px from a label to its content; 64px above the footer rule, or 32px when the page closes on a link row. Supporting sizes by role: list titles use `--font-title-list`; signup headings (hero, post-essay, and footer) and section headings share `--font-title-featured`; the header is only the home square and the menu, square on the left edge and menu ending on the right edge, set in Satoshi 500 (600 active) at `--font-header` (16px on phones, 18px on desktop); footer links use `--font-menu`; reading text, quotes, service tier names and contact details `--font-reading` (18px on phones, 19.5px on desktop, ~72 characters a line); list descriptions, press bios and action/navigation links 18px; section labels, descriptions and buttons 16px; dates, roles and field labels 14px, the smallest size used; topic tags are Satoshi at 16px on desktop and 14px on phones, where the tap area extends halfway into the gaps around each tag. Shared values: `--page-start` (where every title begins), `--email-field-width` (the field, and the footer links under it), `--line-height-lead` (lead text). File: `_big-type.css`.
 
 ## 6. Do's and Don'ts (universal)
 
@@ -231,7 +231,7 @@ These apply to every consumer. Sites add register-specific rules in their own do
 
 ### Do
 - **Do** flow every visual value through the tokens in `assets/css/_tokens.css`. Comments may reference token names, never pixel values.
-- **Do** use Satoshi for headings/nav/labels/buttons and Inter for body/lists/blockquotes/captions.
+- **Do** use Satoshi for headings/nav/labels/buttons/metadata and IBM Plex Sans for body/lists/blockquotes/descriptions/captions.
 - **Do** use `light-dark()` and `color-scheme` for all theme-aware values.
 - **Do** keep Trust Revolution Orange to ≤10% of any surface.
 - **Do** use the existing transition tokens: `--transition-instant` (0.15s), `--transition-fast` (0.3s), `--transition-base` (0.4s).
