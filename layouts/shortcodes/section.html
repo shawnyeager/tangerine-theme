@@ -24,9 +24,10 @@ Important Notes:
 */}}
 
 {{- $class := .Get "class" -}}
+{{- $markdown := eq (.Get "markdown") "true" -}}
 {{- if not $class -}}
     {{- errorf "section shortcode: 'class' parameter is required in %s" .Position -}}
 {{- end -}}
 <div class="{{ $class }}">
-{{ .Inner }}
+{{ if $markdown }}{{ .Inner | markdownify }}{{ else }}{{ .Inner }}{{ end }}
 </div>
