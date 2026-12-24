@@ -32,8 +32,16 @@ Editorial index matching /writing/ — type label, title, description.
         {{ end }}
     </section>
 
-    {{/* Back link */}}
+    {{/* Back link left, quiet taxonomy index link right (keeps /topics/ non-orphaned) */}}
     {{ $backURL := "/writing/" }}
     {{ $backText := "All writing" }}
-    {{- partial "content-nav.html" (dict "back_url" ($backURL | relURL) "back_text" $backText) -}}
+    {{ $actionURL := printf "/%s/" .Data.Plural }}
+    {{ $actionText := printf "All %s" .Data.Plural }}
+    {{- partial "content-nav.html" (dict
+        "back_url" ($backURL | relURL)
+        "back_text" $backText
+        "action_url" ($actionURL | relURL)
+        "action_text" $actionText
+        "action_class" "action-link--quiet"
+    ) -}}
 {{ end }}
