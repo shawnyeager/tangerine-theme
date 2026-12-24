@@ -247,13 +247,12 @@
 
     a { font-weight: var(--font-weight-medium); }
 
-    a:first-child {
+    .writing-topics-label {
+        font-family: var(--font-heading);
+        font-size: var(--font-sm);
         font-weight: var(--font-weight-semibold);
         color: var(--text-primary);
-        text-decoration: none;
         margin-inline-end: var(--space-xs);
-
-        &:hover { color: var(--brand-orange); }
     }
 }
 
