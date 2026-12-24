@@ -233,6 +233,14 @@ ol {
     padding-left: var(--space-lg);
 }
 
+ul {
+    list-style-type: square;
+}
+
+ul li::marker {
+    color: var(--text-subtle);
+}
+
 /* The numbers only: in text, tabular figures also widen the hyphens */
 ol > li::marker {
     font-variant-numeric: tabular-nums;
@@ -541,7 +549,8 @@ p .action-link {
 }
 
 /* Tap area reaches the minimum without moving the text */
-.contact-section a.info-value {
+.contact-section a.info-value,
+.contact-section .cta-group .action-link {
     --tap-pad: max(0px, (var(--touch-target-min) - 1lh) / 2);
     padding-block: var(--tap-pad);
     margin-block: calc(-1 * var(--tap-pad));
@@ -2434,7 +2443,8 @@ div[style*="padding-bottom: 56.25%"] + p strong,
         border: var(--border-width) solid CanvasText;
     }
 
-    .section-label::before {
+    .section-label::before,
+    .spread-topics li::before {
         background-color: CanvasText;
     }
 

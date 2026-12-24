@@ -15,9 +15,17 @@
 
 .has-big-type > .container {
     position: relative;  /* header is placed against the frame */
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
     max-width: var(--page-max-width);
     padding-top: 0;
     padding-inline: var(--page-gutter);
+}
+
+.has-big-type > .container > main {
+    flex: 1 0 auto;
+    width: 100%;
 }
 
 .has-big-type > .container > header {
@@ -133,26 +141,29 @@
     text-wrap: balance;
 }
 
+/* Shared desktop lead typography: homepage intro and .page-spread opening leads */
+.home-intro .intro-body p,
+.has-big-type .page-spread > p:first-of-type,
+.has-big-type .page-spread .spread-band:first-child .spread-col:first-child > .spread-lead {
+    max-width: 28em;
+    text-wrap: balance;
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: var(--font-title-featured);
+    font-weight: var(--font-weight-normal);
+    line-height: var(--line-height-lead);
+    letter-spacing: var(--letter-spacing-tight-md);
+    color: var(--text-secondary);
+}
+
 /* Homepage
    -------------------------------------------------- */
 
 .home-intro {
     display: grid;
-    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-columns: var(--grid-split-wide);
     gap: var(--space-xl) var(--space-2xl);
     align-items: end;
-
-    .intro-body p {
-        max-width: 26em;
-        text-wrap: balance;
-        margin: 0;
-        font-family: var(--font-heading);
-        font-size: var(--font-title-page);
-        font-weight: var(--font-weight-medium);
-        line-height: var(--line-height-heading);
-        letter-spacing: var(--letter-spacing-tight-md);
-        color: var(--text-primary);
-    }
 
     .email-form { margin: 0; }
 }
@@ -208,7 +219,7 @@
 
     :is(.writing-item, .related-item) > a {
         display: grid;
-        grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+        grid-template-columns: var(--grid-split-wide);
         column-gap: var(--space-2xl);
         align-items: first baseline;
         padding-block: var(--space-md) var(--space-2xl);
@@ -240,7 +251,205 @@
 }
 
 /* the opening already set the page's rhythm */
-.has-big-type .opening + :is(.page-body, .page-intro, .topics, .writing-stream, .essay-body, .note-body) { margin-top: 0; }
+.has-big-type .opening + :is(.page-body, .page-intro, .topics, .writing-stream, .essay-body, .note-body, .page-spread) { margin-top: 0; }
+
+/* Full-width 7fr/5fr editorial spread for concise utility & action pages
+   (/contact/, /media/, /pgp/, /subscribed/)
+   -------------------------------------------------- */
+
+.has-big-type .page-spread {
+    display: grid;
+    grid-template-columns: var(--grid-split-wide);
+    column-gap: var(--space-2xl);
+    align-items: start;
+
+    > * {
+        min-width: 0;
+    }
+
+    > p {
+        grid-column: 1;
+        margin: 0;
+        font-family: var(--font-body);
+        font-size: var(--font-reading);
+        font-weight: var(--font-weight-body);
+        line-height: var(--line-height-reading);
+        color: var(--text-secondary);
+        max-width: 34em;
+    }
+
+    > p + p {
+        margin-top: var(--space-lg);
+    }
+
+    /* Multi-band spreads (/media/): clean 7fr/5fr rows on one vertical spine */
+    .spread-band {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: var(--grid-split-wide);
+        column-gap: var(--space-2xl);
+        align-items: start;
+    }
+
+    .spread-band + .spread-band,
+    .spread-band + .spread-full {
+        margin-top: var(--space-3xl);
+    }
+
+    .spread-col {
+        min-width: 0;
+
+        > .section-label:first-child {
+            margin-top: 0;
+            margin-bottom: var(--space-lg);
+        }
+
+        .spread-topics ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-body);
+            font-size: var(--font-reading);
+            font-weight: var(--font-weight-body);
+            line-height: var(--line-height-reading);
+            color: var(--text-secondary);
+            text-wrap: pretty;
+        }
+
+        .spread-topics li {
+            position: relative;
+            padding-inline-start: var(--space-md);
+
+            &::before {
+                content: '';
+                position: absolute;
+                inset-inline-start: 0;
+                top: 0.68em;
+                width: var(--dinkus-dot-size);
+                height: var(--dinkus-dot-size);
+                background: var(--text-subtle);
+            }
+        }
+
+        .spread-topics li + li {
+            margin-top: var(--space-sm);
+        }
+
+        .bio-text {
+            max-width: var(--content-max-width);
+
+            > h3 {
+                margin: 0 0 var(--space-sm);
+                font-family: var(--font-heading);
+                font-size: var(--font-sm);
+                font-weight: var(--font-weight-medium);
+                letter-spacing: normal;
+                color: var(--text-meta);
+            }
+
+            a {
+                color: inherit;
+                text-decoration: underline;
+                text-decoration-color: var(--underline-color-prose);
+                text-decoration-thickness: var(--underline-thickness-hairline);
+                text-underline-offset: var(--underline-offset);
+                transition: color var(--transition-instant), text-decoration-color var(--transition-instant);
+
+                &:hover,
+                &:focus-visible {
+                    color: var(--brand-orange);
+                    text-decoration-color: var(--brand-orange);
+                }
+            }
+        }
+
+        .bio-text:last-child {
+            margin-bottom: 0;
+        }
+    }
+
+    .spread-full {
+        grid-column: 1 / -1;
+        min-width: 0;
+
+        > .section-label:first-child {
+            margin-top: 0;
+            margin-bottom: var(--space-md);
+        }
+
+        .index-list {
+            margin-top: 0;
+        }
+    }
+
+    /* Right-hand rail: canonical .contact-section (base rules in main.css) */
+    > .contact-section {
+        grid-column: 2;
+        grid-row: 1 / span 6;
+    }
+
+    .contact-section {
+        width: 100%;
+        min-width: 0;
+        margin-top: 0;
+        row-gap: var(--space-lg);
+    }
+
+    .contact-section .info-pair code {
+        font-size: var(--font-base);
+        line-height: var(--line-height-body);
+        background: transparent;
+        padding: 0;
+        margin-top: var(--space-2xs);
+        max-width: 100%;
+        overflow-wrap: break-word;
+    }
+
+    .contact-section a.info-value {
+        font-family: var(--font-heading);
+        font-size: var(--font-heading-h2);
+        font-weight: var(--font-weight-semibold);
+        line-height: var(--line-height-title);
+        letter-spacing: var(--letter-spacing-tight-md);
+        max-width: 100%;
+        transition: color var(--transition-instant), text-decoration-color var(--transition-instant);
+
+        &:hover,
+        &:focus-visible {
+            color: var(--brand-orange);
+            text-decoration-color: var(--brand-orange);
+        }
+    }
+
+    .contact-section .cta-group {
+        margin: 0;
+        gap: var(--space-lg);
+
+        .action-link {
+            font-family: var(--font-heading);
+            font-size: var(--font-lg);
+            font-weight: var(--font-weight-medium);
+        }
+    }
+}
+
+/* Full-width index list inside .page-spread (Selected Appearances on /media/):
+   7fr title left, 5fr venue/date right — dividers between rows only, no top HR */
+#main-content .page-body.page-spread .spread-full .index-item + .index-item {
+    border-top: var(--border-subtle);
+}
+
+#main-content .page-body.page-spread .spread-full .index-list a.index-link {
+    display: grid;
+    grid-template-columns: var(--grid-split-wide);
+    column-gap: var(--space-2xl);
+    align-items: first baseline;
+    padding-block: var(--space-md);
+}
+
+#main-content .page-body.page-spread .spread-full .index-list .index-meta {
+    margin-block-start: 0;
+}
 
 .has-big-type .opening ~ .page-intro {
     max-width: none;
@@ -432,7 +641,9 @@
     /* In one column the title, the text under it and the signup stack up, so the text
        changes font, colour and size, and sits closer to its title than to what follows */
     .home-intro .intro-body p,
-    .has-big-type .opening ~ .page-intro p {
+    .has-big-type .opening ~ .page-intro p,
+    .has-big-type .page-spread > p:first-of-type,
+    .has-big-type .page-spread .spread-band:first-child .spread-col:first-child > .spread-lead {
         max-width: none;
         font-family: var(--font-body);
         font-size: var(--font-intro);
@@ -440,6 +651,36 @@
         line-height: var(--line-height-body);
         letter-spacing: normal;
         color: var(--text-secondary);
+    }
+
+    .has-big-type .page-spread {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 0;
+
+        > p { max-width: none; }
+        > p:first-of-type,
+        .spread-band:first-child .spread-col:first-child > .spread-lead { color: var(--text-primary); text-wrap: pretty; }
+
+        > .contact-section {
+            grid-column: 1;
+            grid-row: auto;
+            margin-top: var(--space-xl);
+        }
+
+        .spread-band {
+            grid-template-columns: minmax(0, 1fr);
+            row-gap: var(--space-xl);
+        }
+
+        .spread-band + .spread-band,
+        .spread-band + .spread-full {
+            margin-top: var(--space-2xl);
+        }
+    }
+
+    #main-content .page-body.page-spread .spread-full .index-list a.index-link {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: var(--space-3xs);
     }
 
     .home-intro .intro-body p { text-wrap: pretty; }
@@ -474,19 +715,40 @@
     }
 }
 
-/* Text at twice the size on a phone: keep the name whole, hyphenate long words in the intro */
+/* Text at twice the size on a phone: keep titles whole, hyphenate long words in intros and spreads */
 @media (max-width: 18em) {
     .has-big-type .opening--xl { --opening-font: 18vw; }
-    .has-big-type .home-intro p { hyphens: auto; }
+    .has-big-type .opening--lg { --opening-font: 15vw; }
+    .has-big-type :is(.home-intro, .page-spread) p { hyphens: auto; }
 }
 
 /* Paper: no screen header, signup or list hover, and the title starts at the top */
 @media print {
+    .has-big-type > .container {
+        min-height: 0;
+        display: block;
+    }
+
     .has-big-type > .container > header,
     .has-big-type .email-signup-intro,
     .has-big-type .email-form { display: none; }
 
     .opening { padding-top: 0; }
+
+    .has-big-type .page-spread,
+    .has-big-type .page-spread .spread-band,
+    #main-content .page-body.page-spread .spread-full .index-list a.index-link {
+        display: block;
+    }
+
+    .has-big-type .page-spread > .contact-section,
+    .has-big-type .page-spread .spread-band .spread-col + .spread-col {
+        margin-top: var(--space-lg);
+    }
+
+    .has-big-type .page-spread :is(.bio-text, .contact-section, .index-item) {
+        break-inside: avoid;
+    }
 
     .has-big-type :is(.home-latest h3, .related-item, .writing-item) a { text-decoration: none; }
 

@@ -314,6 +314,7 @@
     --letter-spacing-opening: -0.03em;     /* LG/MD and column-capped opening tracking */
     --page-max-width: 100rem;  /* big-type frame stops growing here and centres */
     --page-gutter: clamp(1.25rem, 0.5rem + 2.6vw, 3.5rem);
+    --grid-split-wide: minmax(0, 7fr) minmax(0, 5fr);  /* editorial 7/5 split for intro, lists, and spreads */
 
     /* Component-specific tokens */
     --home-square-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem); /* Fluid 20px -> 24px */

@@ -1,0 +1,21 @@
+{{/*
+Purpose: Reusable full-width 7fr/5fr editorial spread template for concise utility & action pages
+(/contact/, /media/, /pgp/, /subscribed/)
+
+Features:
+- Full-width LG opening aligned to the page edge (via .wide sibling)
+- Intro prose on the left 7fr column, canonical .contact-section rail on the right 5fr column
+- Supports multi-band spreads (.spread-band) and full-width closing lists (.spread-full)
+- Collapses cleanly to a single column below 900px
+
+Important Notes:
+- Keeps page markdown shortcodes intact for single.md / llms-full.txt Markdown parity
+*/}}
+
+{{ define "main" }}
+    {{ partial "opening.html" (dict "page" . "size" "lg") }}
+
+    <article class="page-body page-spread wide">
+        {{ .Content | safeHTML }}
+    </article>
+{{ end }}
