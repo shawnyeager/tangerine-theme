@@ -886,12 +886,13 @@ body > .container > footer .footer-links {
     display: block;
     overflow-wrap: break-word;  /* long product names or URLs in titles */
     /* Rendered as <h3> (heading font inherited from the global h1–h6 rule);
-       neutralize UA heading margins and give it an explicit step on the
-       homepage scale so it reads as a title and stays readable on 2 lines. */
+       neutralize UA heading margins and global h3 color so the title inherits
+       the surrounding link color (including :hover) and stays readable on 2 lines. */
     font-size: var(--font-heading-h4);
     line-height: var(--line-height-heading);
     margin: 0;
     font-weight: var(--font-weight-list-title);
+    color: inherit;
 }
 
 /* Homepage recent list is muted relative to the brighter related-reading
