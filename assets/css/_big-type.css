@@ -259,14 +259,6 @@
     column-gap: var(--space-md);
 
     a { font-weight: var(--font-weight-medium); }
-
-    .writing-topics-label {
-        font-family: var(--font-heading);
-        font-size: var(--font-sm);
-        font-weight: var(--font-weight-semibold);
-        color: var(--text-primary);
-        margin-inline-end: var(--space-xs);
-    }
 }
 
 /* Above a full-width list, the intro starts on the same edge as the title and the list */
