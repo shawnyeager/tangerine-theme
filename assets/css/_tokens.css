@@ -271,6 +271,7 @@
     --avatar-size-xs: 3rem;         /* 48px inline mobile testimonial avatar */
     --avatar-size-sm: 7.5rem;       /* 120px desktop testimonial avatar */
     --avatar-size-lg-mobile: clamp(8.5rem, 36vw, 10rem); /* 136px -> 160px mobile floated headshot */
+    --headshot-size-desktop: 15rem; /* 240px desktop floated headshot */
     --skip-link-max-width: 260px;   /* Fixed — accessibility, not content */
     --image-size-lg: 12.5rem;       /* 200px at 16px root */
 

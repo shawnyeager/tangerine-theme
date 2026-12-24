@@ -475,11 +475,12 @@
 
 .has-big-type .lead {
     font-family: var(--font-heading);
-    font-size: var(--font-title-featured);
+    font-size: var(--font-heading-h2);
     font-weight: var(--font-weight-medium);
     line-height: var(--line-height-lead);
     letter-spacing: var(--letter-spacing-tight-md);
     color: var(--text-primary);
+    text-wrap: pretty;
 }
 
 /* Reading
@@ -686,7 +687,7 @@
     .home-intro .intro-body p { text-wrap: pretty; }
 
     /* A lead statement above body text keeps the heading font, a step down */
-    .has-big-type .lead { font-size: var(--font-title-featured); }
+    .has-big-type .lead { font-size: var(--font-heading-h2); }
 
     .opening:has(+ :is(.home-intro, .page-intro)),
     .opening:has(+ .page-body > .lead:first-child) { margin-bottom: var(--space-lg); }

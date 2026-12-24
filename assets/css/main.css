@@ -1811,8 +1811,8 @@ picture.img-lg img {
 /* Floated avatar — used on /about for the inline portrait. */
 picture.headshot {
     display: block;
-    width: var(--image-size-lg);
-    height: var(--image-size-lg);
+    width: var(--headshot-size-desktop);
+    height: var(--headshot-size-desktop);
     float: right;
     margin-top: var(--float-cap-offset);
     margin-left: var(--space-lg);
