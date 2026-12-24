@@ -8,12 +8,13 @@ Parameters (dict):
   title   (string): visible title. Default .Title
   h1      (string): when set, a screen-reader h1 replaces the visible one
   size    (string): type size "xl" | "lg" | "md" (default)
+  weight  (string): optional weight modifier "medium" (Satoshi 500)
   caption (template.HTML): line under the title
 */}}
 {{- $title := replace (.title | default .page.Title) "'" "’" -}}
 {{- $size := .size | default "md" -}}
 {{- if and (eq $size "lg") (gt (strings.RuneCount $title) 45) }}{{ $size = "md" }}{{ end -}}
-<div class="opening opening--{{ $size }}">
+<div class="opening opening--{{ $size }}{{ with .weight }} opening--{{ . }}{{ end }}">
     {{ with .h1 }}<h1 class="sr-only">{{ . }}</h1><p class="opening-title" aria-hidden="true">{{ $title }}</p>{{ else }}<h1 class="opening-title">{{ $title }}</h1>{{ end }}
     {{ with .caption }}<div class="opening-caption">{{ . }}</div>{{ end }}
 </div>

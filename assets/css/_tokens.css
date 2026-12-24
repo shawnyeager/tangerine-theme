@@ -296,6 +296,7 @@
     --email-field-width: 20rem;
     --line-height-lead: 1.4;  /* intro and latest-essay text in the heading font */
     --font-opening-xl: clamp(3.25rem, 1.2rem + 9vw, 9rem);
+    --font-opening-xl-medium: clamp(3rem, 1.2rem + 7.2vw, 7.5rem);
     --font-opening-lg: clamp(2.5rem, 1.3rem + 5vw, 6rem);
     --font-opening-md: clamp(2.25rem, 1.3rem + 3.8vw, 4.75rem);
     --font-opening-text: 3.875rem;  /* cap above a text column: about 23 characters a line */

@@ -105,6 +105,19 @@
     letter-spacing: var(--letter-spacing-opening-xl);
 }
 
+.opening--medium {
+    --opening-size: var(--font-opening-xl-medium);
+}
+
+.opening--medium:has(+ .home-intro) {
+    margin-bottom: clamp(var(--space-lg), 3.5vw, var(--space-2xl));
+}
+
+.opening--medium .opening-title {
+    font-weight: var(--font-weight-medium);
+    letter-spacing: var(--letter-spacing-opening);
+}
+
 .opening-caption {
     display: flex;
     flex-wrap: wrap;
