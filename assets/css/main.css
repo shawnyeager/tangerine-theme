@@ -1089,13 +1089,6 @@ body > .container > footer .footer-links {
     padding-bottom: var(--space-lg);
     border-bottom: var(--border-width) solid var(--border-color);
 
-    .writing-topics-label {
-        font-family: var(--font-heading);
-        font-size: var(--font-sm);
-        font-weight: var(--font-weight-semibold);
-        color: var(--text-primary);
-    }
-
     a {
         font-family: var(--font-heading);
         font-size: var(--font-sm);
