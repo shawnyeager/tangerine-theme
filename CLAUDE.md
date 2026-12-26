@@ -91,15 +91,15 @@ tangerine-theme/
 │   └── css/
 │       └── main.css            # Complete design system (processed by Hugo Pipes)
 ├── static/
-│   └── fonts/                  # Satoshi + Inter variable fonts
+│   └── fonts/                  # Satoshi + IBM Plex Sans variable fonts
 └── theme.toml                  # Theme metadata
 ```
 
 ## Documentation
 
-**Design system source of truth:** `~/Work/shawnyeager/shawnyeager-com/DESIGN.md`
+**Design system source of truth:** `DESIGN.md` in this repository.
 
-This theme implements the design system; `shawnyeager-com/DESIGN.md` documents it (colors, typography, elevation, components, do's/don'ts, light/dark mode, WCAG). Token values live in `assets/css/_tokens.css`. Consuming sites (gtm-map, shawnyeager-share) keep their own `DESIGN.md`.
+This theme implements the design system; `DESIGN.md` documents it (colors, typography, elevation, components, do's/don'ts, light/dark mode, WCAG). Token values live in `assets/css/_tokens.css`. Consuming sites (gtm-map, shawnyeager-share) keep their own `DESIGN.md` for deltas only.
 
 **Analytics:** Event names live in each site's `hugo.toml` under `params.plausible_events`.
 
@@ -116,13 +116,13 @@ Complete CSS implementing the design system:
 - Component styles
 
 **Key Design Principles:**
-- Satoshi variable font (headings/UI) + Inter variable font (body text)
+- Satoshi variable font (headings/UI) + IBM Plex Sans variable font (body text)
 - Trust Revolution Orange (#d63900 light, #FF5733 dark)
 - WCAG AA contrast compliance
 - 700px max-width container
 - Perfect fourth typography scale (1.333 ratio)
 
-**For complete specifications:** See `~/Work/shawnyeager/shawnyeager-com/DESIGN.md`
+**For complete specifications:** See `DESIGN.md` in this repository.
 
 ## Shared Configuration (hugo.toml)
 
