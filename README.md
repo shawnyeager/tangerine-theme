@@ -4,7 +4,7 @@ Hugo theme module for shawnyeager.com. A minimal, flexible theme for essays and 
 
 ## Features
 
-- Satoshi + Inter variable fonts with nuanced weight system (450 UI / 400 reading)
+- Satoshi + IBM Plex Sans variable fonts
 - Clean, readable typography with perfect fourth scale (1.333 ratio)
 - Automatic dark mode with weight compensation (follows system preference)
 - Responsive design (mobile-first, max-width: 700px)
@@ -150,7 +150,8 @@ Add these parameters to your site's `hugo.toml`:
 
 - `assets/css/main.css` - Complete design system (processed by Hugo Pipes)
 - `static/fonts/Satoshi-Variable.woff2` - Satoshi variable font (headings, UI)
-- `static/fonts/Inter-Variable.woff2` - Inter variable font (body text, weights 100-900)
+- `static/fonts/IBMPlexSans-Variable.woff2` - IBM Plex Sans variable font (body text)
+- `static/fonts/IBMPlexSans-Italic-Variable.woff2` - IBM Plex Sans italic variable font
 
 ### Smart Page Title Visibility (page-title.html)
 
@@ -244,7 +245,7 @@ your-site/
 
 ### Typography
 
-- Satoshi variable font for headings/UI, Inter variable font for body text
+- Satoshi variable font for headings/UI, IBM Plex Sans variable font for body text
 - Both fonts with system font fallbacks
 - Nuanced weight system: 450 for UI text, 400 for long-form reading
 - Perfect fourth typography scale (1.333 ratio)
