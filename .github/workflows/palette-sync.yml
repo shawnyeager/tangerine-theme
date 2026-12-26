@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - assets/css/**
+      - layouts/**
       - layouts/partials/head/meta-tags.html
       - layouts/partials/rss-channel.xml
       - scripts/og-core.mjs
@@ -12,12 +13,15 @@ on:
       - scripts/check-palette-sync.test.mjs
       - scripts/check-tap-targets.mjs
       - scripts/check-tap-targets.test.mjs
+      - scripts/check-heading-link-color.mjs
+      - scripts/check-heading-link-color.test.mjs
       - package.json
       - .github/workflows/palette-sync.yml
   push:
     branches: [master]
     paths:
       - assets/css/**
+      - layouts/**
       - layouts/partials/head/meta-tags.html
       - layouts/partials/rss-channel.xml
       - scripts/og-core.mjs
@@ -26,6 +30,8 @@ on:
       - scripts/check-palette-sync.test.mjs
       - scripts/check-tap-targets.mjs
       - scripts/check-tap-targets.test.mjs
+      - scripts/check-heading-link-color.mjs
+      - scripts/check-heading-link-color.test.mjs
       - package.json
       - .github/workflows/palette-sync.yml
 
@@ -41,3 +47,5 @@ jobs:
         run: node --test scripts/check-palette-sync.test.mjs
       - name: Tap targets extend the hit area
         run: node --test scripts/check-tap-targets.test.mjs
+      - name: Heading titles inside links keep hover color
+        run: node --test scripts/check-heading-link-color.test.mjs
