@@ -15,6 +15,8 @@ on:
       - scripts/check-tap-targets.test.mjs
       - scripts/check-heading-link-color.mjs
       - scripts/check-heading-link-color.test.mjs
+      - scripts/check-hanging-punctuation.mjs
+      - scripts/check-hanging-punctuation.test.mjs
       - package.json
       - .github/workflows/palette-sync.yml
   push:
@@ -32,6 +34,8 @@ on:
       - scripts/check-tap-targets.test.mjs
       - scripts/check-heading-link-color.mjs
       - scripts/check-heading-link-color.test.mjs
+      - scripts/check-hanging-punctuation.mjs
+      - scripts/check-hanging-punctuation.test.mjs
       - package.json
       - .github/workflows/palette-sync.yml
 
@@ -49,3 +53,5 @@ jobs:
         run: node --test scripts/check-tap-targets.test.mjs
       - name: Heading titles inside links keep hover color
         run: node --test scripts/check-heading-link-color.test.mjs
+      - name: Hanging punctuation stays on prose
+        run: node --test scripts/check-hanging-punctuation.test.mjs
